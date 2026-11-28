@@ -10,9 +10,7 @@ export function SponsorsCarousel() {
   const looped = [...sponsors, ...sponsors];
 
   return (
-    // Follows the stats section, which is also paper — the two read as one
-    // light chapter, so this one doesn't restate the full top padding.
-    <section className="section-paper relative pt-8 pb-28 lg:pb-40 overflow-hidden">
+    <section className="section-ink relative pt-28 pb-28 lg:pt-32 lg:pb-40 overflow-hidden">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -20,12 +18,12 @@ export function SponsorsCarousel() {
         transition={{ duration: 0.6 }}
         className="max-w-7xl mx-auto px-6 lg:px-12 mb-16"
       >
-        <p className="eyebrow text-accent-deep mb-8">Sponsors</p>
+        <p className="eyebrow text-accent-bright mb-8">Sponsors</p>
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
           <h2 className="font-display font-bold tracking-[-0.025em] leading-[0.95] text-4xl sm:text-6xl lg:text-7xl max-w-2xl">
             Powered by {sponsors.length}.
           </h2>
-          <p className="text-on-paper-dim max-w-sm text-lg leading-relaxed">
+          <p className="text-on-ink-dim max-w-sm text-lg leading-relaxed">
             Parts, entry fees and travel for a student-run team. None of this
             happens without them.
           </p>
@@ -33,8 +31,8 @@ export function SponsorsCarousel() {
       </motion.div>
 
       <div className="relative">
-        <div className="absolute left-0 top-0 bottom-0 w-24 lg:w-40 bg-gradient-to-r from-paper to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 lg:w-40 bg-gradient-to-l from-paper to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-24 lg:w-40 bg-gradient-to-r from-ink to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 lg:w-40 bg-gradient-to-l from-ink to-transparent z-10 pointer-events-none" />
 
         <div className="flex gap-4 animate-scroll">
           {looped.map((sponsor, index) => {
@@ -48,7 +46,7 @@ export function SponsorsCarousel() {
               />
             );
             const tileClass =
-              "relative flex-shrink-0 w-[240px] h-[120px] rounded-xl bg-paper-raised border border-line-paper transition-colors hover:border-accent/40";
+              "relative flex-shrink-0 w-[240px] h-[120px] rounded-xl bg-paper-raised border border-white/10 transition-colors hover:border-accent/40";
             return sponsor.url ? (
               <a
                 key={`${sponsor.name}-${index}`}
@@ -72,7 +70,7 @@ export function SponsorsCarousel() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-16">
         <Link
           href="/sponsors"
-          className="group inline-flex items-center gap-2 text-accent-deep hover:text-on-paper font-medium transition-colors"
+          className="group inline-flex items-center gap-2 text-accent-bright hover:text-on-ink font-medium transition-colors"
         >
           Become a sponsor
           <ArrowRight

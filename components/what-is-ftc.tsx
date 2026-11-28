@@ -27,7 +27,7 @@ const pillars = [
 
 export function WhatIsFTC() {
   return (
-    <section className="section-paper relative py-28 lg:py-40 px-6 lg:px-12">
+    <section className="section-ink relative py-28 lg:py-40 px-6 lg:px-12">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -35,16 +35,16 @@ export function WhatIsFTC() {
           viewport={{ once: true, margin: "-120px" }}
           transition={{ duration: 0.6 }}
         >
-          <p className="eyebrow text-accent-deep mb-8">What is FTC</p>
+          <p className="eyebrow text-accent-bright mb-8">What is FTC</p>
 
           <h2 className="font-display font-bold tracking-[-0.025em] leading-[0.95] text-4xl sm:text-6xl lg:text-7xl max-w-4xl mb-10">
             A world championship
-            <span className="block text-on-paper-dim">
+            <span className="block text-on-ink-dim">
               run by teenagers.
             </span>
           </h2>
 
-          <p className="measure text-lg lg:text-xl text-on-paper-dim leading-relaxed">
+          <p className="measure text-lg lg:text-xl text-on-ink-dim leading-relaxed">
             The FIRST Tech Challenge gives students in grades 7–12 a brand-new
             game every September. You get a pile of aluminium, a Java SDK and
             about three months to turn them into a robot that can outscore
@@ -60,14 +60,14 @@ export function WhatIsFTC() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 mt-24"
         >
           {pillars.map((pillar, index) => (
-            <div key={pillar.label} className="border-t border-line-paper pt-5">
-              <span className="font-mono text-xs text-on-paper-dim">
+            <div key={pillar.label} className="border-t border-line-ink pt-5">
+              <span className="font-mono text-xs text-on-ink-dim">
                 0{index + 1}
               </span>
               <h3 className="font-display text-2xl mt-3 mb-2">
                 {pillar.label}
               </h3>
-              <p className="text-on-paper-dim leading-relaxed">
+              <p className="text-on-ink-dim leading-relaxed">
                 {pillar.description}
               </p>
             </div>

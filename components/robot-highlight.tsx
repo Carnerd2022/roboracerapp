@@ -3,7 +3,12 @@
 import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight, Boxes, RotateCcw } from "lucide-react";
 
 const robot = {
@@ -23,6 +28,7 @@ const SPOT = 210;
 const wrap = (n: number) => ((n % FRAMES) + FRAMES) % FRAMES;
 
 export function RobotHighlight() {
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ x: number; frame: number } | null>(null);
   const requestedRef = useRef(false);
@@ -32,6 +38,17 @@ export function RobotHighlight() {
   const [cadReady, setCadReady] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [showAll, setShowAll] = useState(false);
+
+  // Robot and wordmark drift in opposite directions as the section passes,
+  // so the two layers separate instead of moving as one flat picture.
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const depth = reduceMotion ? 0 : 1;
+  const robotY = useTransform(scrollYProgress, [0, 1], [55 * depth, -55 * depth]);
+  const wordY = useTransform(scrollYProgress, [0, 1], [-34 * depth, 34 * depth]);
 
   /** Fetch the turntable the first time someone actually reaches for it. */
   const preload = useCallback(() => {
@@ -100,7 +117,10 @@ export function RobotHighlight() {
   const azimuth = String(Math.round(frame * STEP)).padStart(3, "0");
 
   return (
-    <section className="section-ink relative py-24 lg:py-32 overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="section-ink relative py-24 lg:py-32 overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <motion.p
           initial={{ opacity: 0 }}
@@ -120,12 +140,13 @@ export function RobotHighlight() {
         transition={{ duration: 0.9 }}
         className="relative mt-6 lg:mt-2"
       >
-        <span
+        <motion.span
+          style={{ y: wordY }}
           aria-hidden="true"
           className="wordmark-outline pointer-events-none select-none absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 font-display font-bold leading-none tracking-[-0.03em] whitespace-nowrap text-[26vw]"
         >
           {robot.name}
-        </span>
+        </motion.span>
 
         <div
           aria-hidden="true"
@@ -136,7 +157,8 @@ export function RobotHighlight() {
           }}
         />
 
-        <div
+        <motion.div
+          style={{ y: robotY }}
           ref={stageRef}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -209,7 +231,7 @@ export function RobotHighlight() {
               />
             )}
           </div>
-        </div>
+        </motion.div>
 
         {/* Helios-style rotation readout */}
         <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-4 flex items-center gap-3">

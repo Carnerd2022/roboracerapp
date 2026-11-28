@@ -50,7 +50,7 @@ const stats = [
 
 export function StatsDashboard() {
   return (
-    <section className="section-paper relative py-28 lg:py-40 px-6 lg:px-12">
+    <section className="relative bg-ink-raised text-on-ink py-28 lg:py-40 px-6 lg:px-12">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -59,7 +59,7 @@ export function StatsDashboard() {
           transition={{ duration: 0.6 }}
           className="max-w-3xl mb-20"
         >
-          <p className="eyebrow text-accent-deep mb-8">By the numbers</p>
+          <p className="eyebrow text-accent-bright mb-8">By the numbers</p>
           <h2 className="font-display font-bold tracking-[-0.025em] leading-[0.95] text-4xl sm:text-6xl lg:text-7xl">
             Six seasons in.
           </h2>
@@ -73,11 +73,11 @@ export function StatsDashboard() {
           className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12"
         >
           {stats.map((stat) => (
-            <div key={stat.label} className="border-t border-line-paper pt-5">
+            <div key={stat.label} className="border-t border-line-ink pt-5">
               <dd className="font-display font-bold leading-none text-5xl lg:text-7xl mb-3">
                 <AnimatedCounter target={stat.value} suffix={stat.suffix} />
               </dd>
-              <dt className="font-mono text-xs uppercase tracking-[0.18em] text-on-paper-dim">
+              <dt className="font-mono text-xs uppercase tracking-[0.18em] text-on-ink-dim">
                 {stat.label}
               </dt>
             </div>
