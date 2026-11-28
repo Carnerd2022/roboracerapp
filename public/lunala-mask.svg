@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300">
+  <g fill="#ffffff">
+    <!-- swept wing: top edge out to a sharp tip, concave underside back in -->
+    <path id="wing" d="M268 122
+      C 316 94, 364 66, 414 42
+      C 404 90, 382 134, 346 166
+      C 318 190, 292 184, 270 168
+      C 288 154, 286 138, 268 122 Z"/>
+    <use href="#wing" transform="translate(440,0) scale(-1,1)"/>
+    <!-- crescent: offset disc punched out of a disc -->
+    <path fill-rule="evenodd" d="
+      M220 152 m-70 0 a70 70 0 1 0 140 0 a70 70 0 1 0 -140 0
+      M258 130 m-56 0 a56 56 0 1 0 112 0 a56 56 0 1 0 -112 0"/>
+  </g>
+</svg>

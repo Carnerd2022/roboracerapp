@@ -22,8 +22,10 @@ const STEP = 360 / FRAMES;
 const DEFAULT_FRAME = 8;
 /** How far the pointer travels before advancing one frame. */
 const DRAG_PX_PER_FRAME = 24;
-/** Radius of the cursor spotlight that exposes the CAD layer. */
-const SPOT = 210;
+/** On-screen width of the winged-crescent aperture, in px. */
+const MOTIF_W = 440;
+/** Intrinsic ratio of public/lunala-mask.svg (440 x 300). */
+const MOTIF_RATIO = 300 / 440;
 
 const wrap = (n: number) => ((n % FRAMES) + FRAMES) % FRAMES;
 
@@ -38,6 +40,7 @@ export function RobotHighlight() {
   const [cadReady, setCadReady] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const [revealing, setRevealing] = useState(false);
 
   // Robot and wordmark drift in opposite directions as the section passes,
   // so the two layers separate instead of moving as one flat picture.
@@ -72,23 +75,24 @@ export function RobotHighlight() {
       .then(() => setCadReady(true));
   }, []);
 
+  /** Centres the Lunala-shaped aperture on the cursor. */
   function setSpot(x: number, y: number) {
     const el = stageRef.current;
     if (!el) return;
-    el.style.setProperty("--mx", `${x}px`);
-    el.style.setProperty("--my", `${y}px`);
-    el.style.setProperty("--r", `${SPOT}px`);
+    el.style.setProperty("--mpx", `${x - MOTIF_W / 2}px`);
+    el.style.setProperty("--mpy", `${y - (MOTIF_W * MOTIF_RATIO) / 2}px`);
+    setRevealing(true);
   }
 
   function clearSpot() {
-    stageRef.current?.style.setProperty("--r", "0px");
+    setRevealing(false);
   }
 
   function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
     preload();
     dragRef.current = { x: event.clientX, frame };
     setDragging(true);
-    clearSpot();
+    clearSpot();  // spinning, not inspecting
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
@@ -112,8 +116,23 @@ export function RobotHighlight() {
     event.currentTarget.releasePointerCapture?.(event.pointerId);
   }
 
-  const mask =
-    "radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 68%, transparent 100%)";
+  // The winged crescent is the window the x-ray shows through. Its alpha is
+  // the mask, and the drop-shadow traces that same silhouette so the shape
+  // itself reads as it moves.
+  const apertureStyle = showAll
+    ? { opacity: 1 }
+    : {
+        opacity: revealing ? 1 : 0,
+        WebkitMaskImage: "url(/lunala-mask.svg)",
+        maskImage: "url(/lunala-mask.svg)",
+        WebkitMaskRepeat: "no-repeat",
+        maskRepeat: "no-repeat",
+        WebkitMaskSize: `${MOTIF_W}px auto`,
+        maskSize: `${MOTIF_W}px auto`,
+        WebkitMaskPosition: "var(--mpx) var(--mpy)",
+        maskPosition: "var(--mpx) var(--mpy)",
+        filter: "drop-shadow(0 0 12px rgba(168,85,247,0.55))",
+      };
   const azimuth = String(Math.round(frame * STEP)).padStart(3, "0");
 
   return (
@@ -178,7 +197,7 @@ export function RobotHighlight() {
             preload();
             setFrame((f) => wrap(f + (e.key === "ArrowRight" ? 1 : -1)));
           }}
-          className={`relative z-10 mx-auto w-[min(880px,78vw)] aspect-[820/701] select-none touch-pan-y [--mx:50%] [--my:50%] [--r:0px] ${
+          className={`relative z-10 mx-auto w-[min(880px,78vw)] aspect-[820/701] select-none touch-pan-y [--mpx:-9999px] [--mpy:-9999px] ${
             dragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
@@ -204,11 +223,8 @@ export function RobotHighlight() {
 
           <div
             aria-hidden="true"
-            className="absolute inset-0"
-            style={{
-              WebkitMaskImage: showAll ? "none" : mask,
-              maskImage: showAll ? "none" : mask,
-            }}
+            className="absolute inset-0 transition-opacity duration-200"
+            style={apertureStyle}
           >
             {spun ? (
               cadReady ? (
