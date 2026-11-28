@@ -28,7 +28,7 @@ export const siteConfig = {
       { name: "Awards", href: "/awards" },
       { name: "Sponsors", href: "/sponsors" },
       { name: "Resources", href: "/resources" },
-      { name: "Fundraiser", href: "/fundraiser" },
+      { name: "Services", href: "/services" },
       { name: "Contact", href: "/contact" },
     ],
   } as const;

@@ -1,6 +1,6 @@
 import { F1BuildBackground } from "@/components/f1-build-background";
 import { Hero } from "@/components/hero";
-import { FundraiserBanner } from "@/components/fundraiser-banner";
+import { ServicesBanner } from "@/components/services-banner";
 import { WhatIsFTC } from "@/components/what-is-ftc";
 import { RobotHighlight } from "@/components/robot-highlight";
 import { StatsDashboard } from "@/components/stats-dashboard";
@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <F1BuildBackground />
       <Hero />
-      <FundraiserBanner />
+      <ServicesBanner />
       <WhatIsFTC />
       <RobotHighlight />
       <StatsDashboard />
