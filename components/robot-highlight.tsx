@@ -1,41 +1,103 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Boxes } from "lucide-react";
+import { ArrowRight, Boxes, RotateCcw } from "lucide-react";
 
 const robot = {
   name: "LUNALA",
   season: "BIOBUZZ 2026–27",
 };
 
+const FRAMES = 24;
+const STEP = 360 / FRAMES;
+/** Frame 8 is azimuth 120° — the angle the robot reads as facing you. */
+const DEFAULT_FRAME = 8;
+/** How far the pointer travels before advancing one frame. */
+const DRAG_PX_PER_FRAME = 24;
 /** Radius of the cursor spotlight that exposes the CAD layer. */
 const SPOT = 210;
 
+const wrap = (n: number) => ((n % FRAMES) + FRAMES) % FRAMES;
+
 export function RobotHighlight() {
   const stageRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ x: number; frame: number } | null>(null);
+  const requestedRef = useRef(false);
+
+  const [frame, setFrame] = useState(DEFAULT_FRAME);
+  const [spun, setSpun] = useState(false); // swapped to turntable frames
+  const [cadReady, setCadReady] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const [showAll, setShowAll] = useState(false);
 
-  // Written straight to CSS custom properties so moving the cursor doesn't
-  // re-render the section on every frame.
-  function trackCursor(event: React.MouseEvent<HTMLDivElement>) {
+  /** Fetch the turntable the first time someone actually reaches for it. */
+  const preload = useCallback(() => {
+    if (requestedRef.current) return;
+    requestedRef.current = true;
+
+    const loadSet = (prefix: string) =>
+      Promise.all(
+        Array.from({ length: FRAMES }, (_, i) =>
+          new Promise<void>((resolve) => {
+            const img = new window.Image();
+            img.onload = img.onerror = () => resolve();
+            img.src = `/lunala/${prefix}-${i}.webp`;
+          })
+        )
+      );
+
+    loadSet("s")
+      .then(() => setSpun(true))
+      .then(() => loadSet("c"))
+      .then(() => setCadReady(true));
+  }, []);
+
+  function setSpot(x: number, y: number) {
     const el = stageRef.current;
-    if (!el || showAll) return;
-    const box = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${event.clientX - box.left}px`);
-    el.style.setProperty("--my", `${event.clientY - box.top}px`);
+    if (!el) return;
+    el.style.setProperty("--mx", `${x}px`);
+    el.style.setProperty("--my", `${y}px`);
     el.style.setProperty("--r", `${SPOT}px`);
   }
 
-  function clearCursor() {
-    const el = stageRef.current;
-    if (el && !showAll) el.style.setProperty("--r", "0px");
+  function clearSpot() {
+    stageRef.current?.style.setProperty("--r", "0px");
+  }
+
+  function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    preload();
+    dragRef.current = { x: event.clientX, frame };
+    setDragging(true);
+    clearSpot();
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    const drag = dragRef.current;
+    if (!drag) {
+      if (!showAll) {
+        const box = event.currentTarget.getBoundingClientRect();
+        setSpot(event.clientX - box.left, event.clientY - box.top);
+      }
+      return;
+    }
+    const delta = Math.round((event.clientX - drag.x) / DRAG_PX_PER_FRAME);
+    setFrame(wrap(drag.frame - delta));
+  }
+
+  function endDrag(event: React.PointerEvent<HTMLDivElement>) {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    setDragging(false);
+    event.currentTarget.releasePointerCapture?.(event.pointerId);
   }
 
   const mask =
     "radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 68%, transparent 100%)";
+  const azimuth = String(Math.round(frame * STEP)).padStart(3, "0");
 
   return (
     <section className="section-ink relative py-24 lg:py-32 overflow-hidden">
@@ -51,7 +113,6 @@ export function RobotHighlight() {
         </motion.p>
       </div>
 
-      {/* Stage: outlined wordmark behind, robot over the top of it. */}
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -61,13 +122,11 @@ export function RobotHighlight() {
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none select-none absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 font-display font-bold leading-none tracking-[-0.03em] whitespace-nowrap text-[26vw] text-transparent"
-          style={{ WebkitTextStroke: "2px rgba(168,85,247,0.5)" }}
+          className="wordmark-outline pointer-events-none select-none absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 font-display font-bold leading-none tracking-[-0.03em] whitespace-nowrap text-[26vw]"
         >
           {robot.name}
         </span>
 
-        {/* Soft pool of light so the robot lifts off the ground colour */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full"
@@ -79,18 +138,47 @@ export function RobotHighlight() {
 
         <div
           ref={stageRef}
-          onMouseMove={trackCursor}
-          onMouseLeave={clearCursor}
-          className="relative z-10 mx-auto w-[min(880px,78vw)] aspect-[1587/1378] [--mx:50%] [--my:50%] [--r:0px]"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onPointerLeave={clearSpot}
+          role="slider"
+          tabIndex={0}
+          aria-label="Rotate Lunala"
+          aria-valuemin={0}
+          aria-valuemax={359}
+          aria-valuenow={Math.round(frame * STEP)}
+          aria-valuetext={`${Math.round(frame * STEP)} degrees`}
+          onKeyDown={(e) => {
+            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+            e.preventDefault();
+            preload();
+            setFrame((f) => wrap(f + (e.key === "ArrowRight" ? 1 : -1)));
+          }}
+          className={`relative z-10 mx-auto w-[min(880px,78vw)] aspect-[820/701] select-none touch-pan-y [--mx:50%] [--my:50%] [--r:0px] ${
+            dragging ? "cursor-grabbing" : "cursor-grab"
+          }`}
         >
-          <Image
-            src="/lunala-solid.png"
-            alt="Lunala, our BIOBUZZ 2026–27 competition robot"
-            fill
-            className="object-contain"
-            sizes="(max-width: 1024px) 78vw, 880px"
-            priority
-          />
+          {spun ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={`/lunala/s-${frame}.webp`}
+              alt="Lunala, our BIOBUZZ 2026–27 competition robot"
+              className="absolute inset-0 w-full h-full object-contain"
+              draggable={false}
+            />
+          ) : (
+            <Image
+              src="/lunala-solid.png"
+              alt="Lunala, our BIOBUZZ 2026–27 competition robot"
+              fill
+              className="object-contain"
+              sizes="(max-width: 1024px) 78vw, 880px"
+              priority
+              draggable={false}
+            />
+          )}
 
           <div
             aria-hidden="true"
@@ -100,14 +188,35 @@ export function RobotHighlight() {
               maskImage: showAll ? "none" : mask,
             }}
           >
-            <Image
-              src="/lunala-cad.png"
-              alt=""
-              fill
-              className="object-contain"
-              sizes="(max-width: 1024px) 78vw, 880px"
-            />
+            {spun ? (
+              cadReady ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={`/lunala/c-${frame}.webp`}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-contain"
+                  draggable={false}
+                />
+              ) : null
+            ) : (
+              <Image
+                src="/lunala-cad.png"
+                alt=""
+                fill
+                className="object-contain"
+                sizes="(max-width: 1024px) 78vw, 880px"
+                draggable={false}
+              />
+            )}
           </div>
+        </div>
+
+        {/* Helios-style rotation readout */}
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-4 flex items-center gap-3">
+          <RotateCcw size={14} className="text-accent-bright shrink-0" />
+          <span className="eyebrow text-on-ink-dim">Drag to rotate</span>
+          <span className="flex-1 h-px bg-line-ink" />
+          <span className="eyebrow text-on-ink tabular-nums">{azimuth}°</span>
         </div>
       </motion.div>
 
@@ -116,7 +225,7 @@ export function RobotHighlight() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.6, delay: 0.1 }}
-        className="max-w-7xl mx-auto px-6 lg:px-12 mt-10 lg:mt-4 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8"
+        className="max-w-7xl mx-auto px-6 lg:px-12 mt-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8"
       >
         <div className="max-w-md">
           <p className="text-lg text-on-ink-dim leading-relaxed mb-5">
@@ -139,7 +248,10 @@ export function RobotHighlight() {
         <div className="lg:text-right">
           <button
             type="button"
-            onClick={() => setShowAll((v) => !v)}
+            onClick={() => {
+              preload();
+              setShowAll((v) => !v);
+            }}
             aria-pressed={showAll}
             className="eyebrow inline-flex items-center gap-2.5 px-5 py-3 rounded-full border border-line-ink hover:border-on-ink/40 text-on-ink transition-colors"
           >

@@ -223,3 +223,14 @@ body {
   box-shadow: 0 0 24px rgba(168, 85, 247, 0.4);
   border-color: var(--primary-bright);
 }
+/* Giant outlined wordmark that sits behind a hero subject. Stroke thickens on
+   wide screens so it stays legible as the type scales with the viewport. */
+.wordmark-outline {
+  color: transparent;
+  -webkit-text-stroke: 2.5px rgba(168, 85, 247, 0.9);
+}
+@media (min-width: 1024px) {
+  .wordmark-outline {
+    -webkit-text-stroke-width: 4px;
+  }
+}
