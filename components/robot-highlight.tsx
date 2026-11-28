@@ -18,14 +18,12 @@ const robot = {
 
 const FRAMES = 24;
 const STEP = 360 / FRAMES;
-/** Frame 8 is azimuth 120° — the angle the robot reads as facing you. */
-const DEFAULT_FRAME = 8;
+/** Frame 18 is azimuth 270° — the head-on view of the mechanism. */
+const DEFAULT_FRAME = 18;
 /** How far the pointer travels before advancing one frame. */
 const DRAG_PX_PER_FRAME = 24;
-/** On-screen width of the winged-crescent aperture, in px. */
-const MOTIF_W = 440;
-/** Intrinsic ratio of public/lunala-mask.svg (440 x 300). */
-const MOTIF_RATIO = 300 / 440;
+/** Radius of the cursor spotlight that exposes the CAD layer. */
+const SPOT = 215;
 
 const wrap = (n: number) => ((n % FRAMES) + FRAMES) % FRAMES;
 
@@ -64,7 +62,7 @@ export function RobotHighlight() {
           new Promise<void>((resolve) => {
             const img = new window.Image();
             img.onload = img.onerror = () => resolve();
-            img.src = `/lunala/${prefix}-${i}.webp`;
+            img.src = `/lunala/v2/${prefix}-${i}.webp`;
           })
         )
       );
@@ -75,12 +73,11 @@ export function RobotHighlight() {
       .then(() => setCadReady(true));
   }, []);
 
-  /** Centres the Lunala-shaped aperture on the cursor. */
   function setSpot(x: number, y: number) {
     const el = stageRef.current;
     if (!el) return;
-    el.style.setProperty("--mpx", `${x - MOTIF_W / 2}px`);
-    el.style.setProperty("--mpy", `${y - (MOTIF_W * MOTIF_RATIO) / 2}px`);
+    el.style.setProperty("--mx", `${x}px`);
+    el.style.setProperty("--my", `${y}px`);
     setRevealing(true);
   }
 
@@ -116,22 +113,13 @@ export function RobotHighlight() {
     event.currentTarget.releasePointerCapture?.(event.pointerId);
   }
 
-  // The winged crescent is the window the x-ray shows through. Its alpha is
-  // the mask, and the drop-shadow traces that same silhouette so the shape
-  // itself reads as it moves.
+  const spotlight = `radial-gradient(circle ${SPOT}px at var(--mx) var(--my), #000 0%, #000 62%, transparent 100%)`;
   const apertureStyle = showAll
     ? { opacity: 1 }
     : {
         opacity: revealing ? 1 : 0,
-        WebkitMaskImage: "url(/lunala-mask.svg)",
-        maskImage: "url(/lunala-mask.svg)",
-        WebkitMaskRepeat: "no-repeat",
-        maskRepeat: "no-repeat",
-        WebkitMaskSize: `${MOTIF_W}px auto`,
-        maskSize: `${MOTIF_W}px auto`,
-        WebkitMaskPosition: "var(--mpx) var(--mpy)",
-        maskPosition: "var(--mpx) var(--mpy)",
-        filter: "drop-shadow(0 0 12px rgba(168,85,247,0.55))",
+        WebkitMaskImage: spotlight,
+        maskImage: spotlight,
       };
   const azimuth = String(Math.round(frame * STEP)).padStart(3, "0");
 
@@ -197,21 +185,21 @@ export function RobotHighlight() {
             preload();
             setFrame((f) => wrap(f + (e.key === "ArrowRight" ? 1 : -1)));
           }}
-          className={`relative z-10 mx-auto w-[min(880px,78vw)] aspect-[820/701] select-none touch-pan-y [--mpx:-9999px] [--mpy:-9999px] ${
+          className={`relative z-10 mx-auto w-[min(880px,78vw)] aspect-[820/701] select-none touch-pan-y [--mx:50%] [--my:50%] ${
             dragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
           {spun ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={`/lunala/s-${frame}.webp`}
+              src={`/lunala/v2/s-${frame}.webp`}
               alt="Lunala, our BIOBUZZ 2026–27 competition robot"
               className="absolute inset-0 w-full h-full object-contain"
               draggable={false}
             />
           ) : (
             <Image
-              src="/lunala-solid.png"
+              src="/lunala-solid-v2.png"
               alt="Lunala, our BIOBUZZ 2026–27 competition robot"
               fill
               className="object-contain"
@@ -230,7 +218,7 @@ export function RobotHighlight() {
               cadReady ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={`/lunala/c-${frame}.webp`}
+                  src={`/lunala/v2/c-${frame}.webp`}
                   alt=""
                   className="absolute inset-0 w-full h-full object-contain"
                   draggable={false}
@@ -238,7 +226,7 @@ export function RobotHighlight() {
               ) : null
             ) : (
               <Image
-                src="/lunala-cad.png"
+                src="/lunala-cad-v2.png"
                 alt=""
                 fill
                 className="object-contain"
