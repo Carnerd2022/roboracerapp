@@ -1,8 +1,8 @@
 import { F1BuildBackground } from "@/components/f1-build-background";
 import { Hero } from "@/components/hero";
 import { ServicesBanner } from "@/components/services-banner";
-import { WhatIsFTC } from "@/components/what-is-ftc";
 import { RobotHighlight } from "@/components/robot-highlight";
+import { WhatIsFTC } from "@/components/what-is-ftc";
 import { StatsDashboard } from "@/components/stats-dashboard";
 import { SponsorsCarousel } from "@/components/sponsors-carousel";
 import { CTASection } from "@/components/cta-section";
@@ -13,8 +13,8 @@ export default function Home() {
       <F1BuildBackground />
       <Hero />
       <ServicesBanner />
-      <WhatIsFTC />
       <RobotHighlight />
+      <WhatIsFTC />
       <StatsDashboard />
       <SponsorsCarousel />
       <CTASection />
