@@ -3,148 +3,106 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Cpu, Ruler, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-const robotSpecs = {
+const robot = {
   name: "OUR ROBOT",
   season: "DECODE 2025-2026",
-  dimensions: '18" × 18" × 18"',
-  drivetrain: "Mecanum 4WD",
-  language: "Java / FTC SDK",
+  specs: [
+    { label: "Dimensions", value: '18" × 18" × 18"' },
+    { label: "Drivetrain", value: "Mecanum 4WD" },
+    { label: "Stack", value: "Java / FTC SDK" },
+  ],
 };
 
 export function RobotHighlight() {
   return (
-    <section className="relative py-32 px-6 lg:px-12 overflow-hidden">
-      <div className="absolute inset-0 grid-bg opacity-30" />
-
-      <div className="relative max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-3 mb-4"
+    <section className="section-ink relative py-28 lg:py-40 px-6 lg:px-12 overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-120px" }}
+          transition={{ duration: 0.6 }}
+          className="eyebrow text-on-ink-dim mb-8"
         >
-          <div className="h-px w-12 bg-purple-500" />
-          <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
-            Latest Build // Robot
-          </span>
-        </motion.div>
+          Latest build — {robot.season}
+        </motion.p>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-16"
-        >
-          Meet our race machine.
-        </motion.h2>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* The robot, with its season ghosted behind it */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7 }}
-            className="relative aspect-square rounded-lg overflow-hidden border border-purple-900/50 bg-black"
+            transition={{ duration: 0.8 }}
+            className="lg:col-span-7 relative"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.18),transparent_70%)]" />
-
-            {/* Current-season DECODE robot */}
-            <Image
-              src="/decode.png"
-              alt="Our DECODE robot"
-              fill
-              className="object-contain p-4 relative z-10"
-              priority
-            />
-
-            <div className="absolute top-4 left-4 w-6 h-6 border-l-2 border-t-2 border-purple-400 z-20" />
-            <div className="absolute top-4 right-4 w-6 h-6 border-r-2 border-t-2 border-purple-400 z-20" />
-            <div className="absolute bottom-4 left-4 w-6 h-6 border-l-2 border-b-2 border-purple-400 z-20" />
-            <div className="absolute bottom-4 right-4 w-6 h-6 border-r-2 border-b-2 border-purple-400 z-20" />
-
-            <div className="absolute top-6 right-12 z-20 flex items-center gap-2 bg-black/70 backdrop-blur-sm px-3 py-1.5 rounded-full border border-green-500/50">
-              <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
-              <span className="font-mono text-[9px] text-green-400 tracking-wider">
-                LIVE
-              </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-display font-bold text-[22vw] lg:text-[13rem] leading-none tracking-tighter text-on-ink/[0.045]"
+            >
+              DECODE
+            </span>
+            <div className="relative aspect-[4/3]">
+              <Image
+                src="/decode.png"
+                alt="Our DECODE competition robot"
+                fill
+                className="object-contain"
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                priority
+              />
             </div>
           </motion.div>
 
+          {/* Specs */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, delay: 0.1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="lg:col-span-5"
           >
-            <div className="mb-6">
-              <p className="font-mono text-[11px] tracking-[0.3em] text-purple-400 mb-2">
-                {robotSpecs.season}
-              </p>
-              <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-                {robotSpecs.name}
-              </h3>
-            </div>
+            <h2 className="font-display font-bold tracking-[-0.025em] leading-[0.95] text-4xl sm:text-5xl lg:text-6xl mb-6">
+              {robot.name}
+            </h2>
 
-            <p className="text-purple-100/70 leading-relaxed mb-8">
-              Our DECODE season competition robot &mdash; engineered, built, and
-              programmed from the ground up by team members. Every subsystem
-              tuned for speed, reliability, and the challenges of that
-              season&apos;s game.
+            <p className="text-lg text-on-ink-dim leading-relaxed mb-12">
+              Designed, machined, wired and programmed by the students on the
+              team. Five subsystems, a turret that tracks through a full 360°,
+              and a sub-second transfer.
             </p>
 
-            <div className="grid grid-cols-3 gap-3 mb-8">
-              <SpecCard
-                icon={Ruler}
-                label="DIMENSIONS"
-                value={robotSpecs.dimensions}
-              />
-              <SpecCard
-                icon={Zap}
-                label="DRIVETRAIN"
-                value={robotSpecs.drivetrain}
-              />
-              <SpecCard icon={Cpu} label="STACK" value={robotSpecs.language} />
-            </div>
+            <dl className="mb-12">
+              {robot.specs.map((spec) => (
+                <div
+                  key={spec.label}
+                  className="flex items-baseline justify-between gap-6 border-t border-line-ink py-4"
+                >
+                  <dt className="font-mono text-xs uppercase tracking-[0.18em] text-on-ink-dim">
+                    {spec.label}
+                  </dt>
+                  <dd className="font-display text-lg text-on-ink">
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
             <Link
               href="/robot"
-              className="group inline-flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-medium rounded-md transition-all hover:shadow-xl hover:shadow-purple-500/50"
+              className="group inline-flex items-center gap-2 text-accent-bright hover:text-on-ink font-medium transition-colors"
             >
               Explore the build
               <ArrowRight
-                size={18}
-                className="group-hover:translate-x-1 transition-transform"
+                size={17}
+                className="group-hover:translate-x-0.5 transition-transform"
               />
             </Link>
           </motion.div>
         </div>
       </div>
     </section>
-  );
-}
-
-function SpecCard({
-  icon: Icon,
-  label,
-  value,
-}: {
-  icon: React.ComponentType<{ size?: number; className?: string }>;
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="p-4 rounded-md bg-purple-950/20 border border-purple-900/50 hover:border-purple-500/70 transition-colors">
-      <div className="flex items-center gap-2 mb-2">
-        <Icon size={14} className="text-purple-400" />
-        <span className="font-mono text-[10px] tracking-[0.2em] text-purple-400">
-          {label}
-        </span>
-      </div>
-      <p className="font-display text-base text-white">{value}</p>
-    </div>
   );
 }

@@ -7,12 +7,40 @@
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains);
   --font-display: var(--font-display-src);
+
+  /* ── Design system ───────────────────────────────────────────────────
+     Two grounds and one accent. Sections alternate between ink and paper
+     so the eye gets somewhere to rest; purple is the ONLY accent colour.
+     Use these semantic tokens in new work rather than raw purple-950/40
+     style utilities — they are what keeps the pages consistent.
+     ──────────────────────────────────────────────────────────────────── */
+
+  /* Grounds — warm and violet-leaning, never pure #000 or #fff */
+  --color-ink: #0b0711;
+  --color-ink-raised: #15101f;
+  --color-paper: #f5f3f8;
+  --color-paper-raised: #ffffff;
+
+  /* The one accent */
+  --color-accent: #7c3aed;
+  --color-accent-bright: #a855f7;
+  --color-accent-deep: #5b21b6;
+
+  /* Text. The 0.62 dim matches the ratio clean editorial sites tend to use. */
+  --color-on-ink: #f5f3f8;
+  --color-on-ink-dim: rgba(245, 243, 248, 0.62);
+  --color-on-paper: #15101f;
+  --color-on-paper-dim: #655c77;
+
+  /* Hairlines — structure comes from thin rules, not boxes */
+  --color-line-ink: rgba(245, 243, 248, 0.14);
+  --color-line-paper: rgba(21, 16, 31, 0.12);
 }
 
 :root {
   /* RoboRacers brand palette */
-  --background: #000000;
-  --foreground: #ffffff;
+  --background: #0b0711;
+  --foreground: #f5f3f8;
   --surface: #0d0814;
   --surface-elevated: #14101c;
   --border: #2a1f3d;
@@ -56,7 +84,7 @@ body {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #000;
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--primary-dim);
@@ -115,17 +143,47 @@ body {
   z-index: 2;
 }
 
-/* Engineering blueprint grid background */
+/* Engineering blueprint grid background.
+   Dialled right down — it used to compete with the content on every page. */
 .grid-bg {
   background-image:
-    linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(rgba(168, 85, 247, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-/* Purple glow for headings */
+/* Retired. The glow was one of the things making the site feel synthetic, so
+   this is now a no-op; the class stays only so older pages keep compiling
+   until they are moved onto the semantic tokens above. */
 .glow-purple {
-  text-shadow: 0 0 24px rgba(168, 85, 247, 0.5);
+  text-shadow: none;
+}
+
+/* ==================
+   LAYOUT PRIMITIVES
+   ================== */
+
+/* Alternating section grounds. A page should read ink → paper → ink. */
+.section-ink {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+.section-paper {
+  background: var(--color-paper);
+  color: var(--color-on-paper);
+}
+
+/* Small caps label used above a heading. One per section, at most. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Comfortable reading measure for body copy. */
+.measure {
+  max-width: 62ch;
 }
 
 /* Animated racing stripe */

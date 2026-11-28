@@ -2,135 +2,72 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Gauge } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden flex items-center">
-      {/* Transparent so the F1 build scene shows through; scrims keep the copy legible */}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#07050d] via-[#07050d]/55 to-transparent" />
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#07050d]/60 via-transparent to-transparent" />
+    <section className="relative min-h-screen w-full overflow-hidden flex items-end">
+      {/* Transparent so the F1 build scene shows through; the scrims keep the
+          type crisp without washing the whole frame in purple. */}
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-ink via-ink/70 to-transparent" />
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-ink via-ink/20 to-transparent" />
 
-      {/* Purple ambient glow in the bottom-left */}
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] pointer-events-none">
-        <div
-          className="absolute inset-0 rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, transparent 60%)",
-          }}
-        />
-      </div>
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12 pb-20 lg:pb-28 pt-40">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          className="eyebrow text-on-ink-dim mb-8"
+        >
+          FTC Team {siteConfig.teamNumber} — Dublin, California
+        </motion.p>
 
-      {/* Main content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-32 w-full">
-        <div className="max-w-3xl">
-          {/* Top label with pulsing dot */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex items-center gap-3 mb-6"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500" />
-            </span>
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
-              FTC Team {siteConfig.teamNumber} &middot; Active Season
-            </span>
-          </motion.div>
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          className="font-display font-bold leading-[0.82] tracking-[-0.03em] text-[4.5rem] sm:text-[7rem] lg:text-[11rem] mb-10"
+        >
+          <span className="block text-on-ink">ROBO</span>
+          <span className="block text-accent-bright">RACERS</span>
+        </motion.h1>
 
-          {/* Massive headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="font-display text-5xl sm:text-6xl lg:text-8xl font-bold leading-[0.95] tracking-tight mb-6"
-          >
-            <span className="block text-white">ROBO</span>
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-purple-500 to-purple-700 glow-purple">
-              RACERS
-            </span>
-          </motion.h1>
-
-          {/* Tagline */}
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg lg:text-xl text-purple-100/80 italic mb-10 max-w-xl"
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="text-xl lg:text-2xl text-on-ink-dim max-w-xl leading-snug"
           >
-            &ldquo;{siteConfig.tagline}&rdquo;
+            {siteConfig.tagline}
           </motion.p>
 
-          {/* CTA buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4"
+            transition={{ duration: 0.7, delay: 0.35 }}
+            className="flex flex-wrap gap-3 shrink-0"
           >
             <Link
               href="/robot"
-              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-medium rounded-md transition-all hover:shadow-xl hover:shadow-purple-500/50"
+              className="group inline-flex items-center gap-2 px-7 py-3.5 bg-accent hover:bg-accent-bright text-white font-medium rounded-full transition-colors"
             >
-              View the Robot
+              See the robot
               <ArrowRight
-                size={18}
-                className="group-hover:translate-x-1 transition-transform"
+                size={17}
+                className="group-hover:translate-x-0.5 transition-transform"
               />
             </Link>
             <Link
               href="/sponsors"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-transparent border border-purple-500/50 hover:border-purple-400 hover:bg-purple-900/30 text-purple-100 font-medium rounded-md transition-all"
+              className="inline-flex items-center px-7 py-3.5 border border-line-ink hover:border-on-ink/40 text-on-ink font-medium rounded-full transition-colors"
             >
-              Sponsor the Team
+              Sponsor us
             </Link>
-          </motion.div>
-
-          {/* Race-style telemetry strip at the bottom */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 pt-6 border-t border-purple-900/40"
-          >
-            <div className="flex items-center gap-2">
-              <Gauge size={16} className="text-purple-400" />
-              <span className="font-mono text-xs text-purple-300/80 tracking-wider">
-                STATUS: COMPETING
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
-              <span className="font-mono text-xs text-purple-300/80 tracking-wider">
-                SEASON 2026-2027
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-purple-400 rounded-full" />
-              <span className="font-mono text-xs text-purple-300/80 tracking-wider">
-                {siteConfig.stats.yearsActive} YEARS ACTIVE
-              </span>
-            </div>
           </motion.div>
         </div>
       </div>
-
-      {/* Scroll indicator at the bottom */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
-      >
-        <span className="font-mono text-[10px] tracking-[0.3em] text-purple-400/60">
-          SCROLL
-        </span>
-        <div className="w-px h-12 bg-gradient-to-b from-purple-400/60 to-transparent" />
-      </motion.div>
     </section>
   );
 }

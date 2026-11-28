@@ -32,7 +32,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-black/80 backdrop-blur-lg border-b border-purple-900/50"
+          ? "bg-ink/85 backdrop-blur-lg border-b border-line-ink"
           : "bg-transparent"
       }`}
     >
@@ -40,7 +40,7 @@ export function Navbar() {
         {/* Logo / Team Name */}
         <Link href="/" className="flex items-center gap-3 group">
           <div className="relative">
-            <div className="w-9 h-9 rounded-md overflow-hidden flex items-center justify-center group-hover:shadow-lg group-hover:shadow-purple-500/50 transition-shadow">
+            <div className="w-9 h-9 rounded-md overflow-hidden flex items-center justify-center">
               {logoOk ? (
                 // Drop your logo at public/logo/logo.png — see the README there.
                 // eslint-disable-next-line @next/next/no-img-element
@@ -57,13 +57,12 @@ export function Navbar() {
                 </div>
               )}
             </div>
-            <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-purple-400 rounded-full animate-pulse" />
           </div>
           <div className="flex flex-col leading-none">
             <span className="font-display text-lg tracking-wider">
               {siteConfig.teamName.toUpperCase()}
             </span>
-            <span className="font-mono text-[10px] text-purple-400 tracking-[0.2em]">
+            <span className="font-mono text-[10px] text-on-ink-dim tracking-[0.2em]">
               TEAM {siteConfig.teamNumber}
             </span>
           </div>
@@ -75,7 +74,7 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-purple-900/30 rounded-md transition-all"
+              className="px-3.5 py-2 text-sm text-on-ink-dim hover:text-on-ink transition-colors"
             >
               {item.name}
             </Link>
@@ -85,15 +84,15 @@ export function Navbar() {
         {/* CTA Button (Desktop) */}
         <Link
           href="/sponsors"
-          className="hidden lg:inline-flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium rounded-md transition-all hover:shadow-lg hover:shadow-purple-500/50"
+          className="hidden lg:inline-flex items-center px-5 py-2 bg-accent hover:bg-accent-bright text-white text-sm font-medium rounded-full transition-colors"
         >
-          Sponsor us →
+          Sponsor us
         </Link>
 
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden p-2 text-white hover:text-purple-400 transition-colors"
+          className="lg:hidden p-2 text-on-ink hover:text-accent-bright transition-colors"
           aria-label="Toggle menu"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -108,7 +107,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden bg-black/95 backdrop-blur-lg border-t border-purple-900/50 overflow-hidden"
+            className="lg:hidden bg-ink/95 backdrop-blur-lg border-t border-line-ink overflow-hidden"
           >
             <div className="px-6 py-4 flex flex-col gap-1">
               {siteConfig.nav.map((item) => (
@@ -116,7 +115,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="px-4 py-3 text-sm text-gray-300 hover:text-white hover:bg-purple-900/30 rounded-md transition-all"
+                  className="px-4 py-3 text-sm text-on-ink-dim hover:text-on-ink transition-colors"
                 >
                   {item.name}
                 </Link>
@@ -124,9 +123,9 @@ export function Navbar() {
               <Link
                 href="/sponsors"
                 onClick={() => setIsOpen(false)}
-                className="mt-2 px-4 py-3 bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium rounded-md text-center"
+                className="mt-2 px-4 py-3 bg-accent hover:bg-accent-bright text-white text-sm font-medium rounded-full text-center"
               >
-                Sponsor us →
+                Sponsor us
               </Link>
             </div>
           </motion.div>
