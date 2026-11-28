@@ -28,7 +28,7 @@ export function RobotHighlight() {
         >
           <div className="h-px w-12 bg-purple-500" />
           <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
-            Current Season // Robot
+            Latest Build // Robot
           </span>
         </motion.div>
 
@@ -92,7 +92,7 @@ export function RobotHighlight() {
             <p className="text-purple-100/70 leading-relaxed mb-8">
               Our DECODE season competition robot &mdash; engineered, built, and
               programmed from the ground up by team members. Every subsystem
-              tuned for speed, reliability, and the challenges of this
+              tuned for speed, reliability, and the challenges of that
               season&apos;s game.
             </p>
 

@@ -106,7 +106,7 @@ export function Hero() {
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
               <span className="font-mono text-xs text-purple-300/80 tracking-wider">
-                SEASON 2025-2026
+                SEASON 2026-2027
               </span>
             </div>
             <div className="flex items-center gap-2">

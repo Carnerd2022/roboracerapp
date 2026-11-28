@@ -16,6 +16,7 @@ import {
   ArrowRight,
   ChevronDown,
   Archive,
+  Sprout,
 } from "lucide-react";
 
 const robotSpecs = {
@@ -83,7 +84,7 @@ const pastRobots = [
     season: "DECODE",
     year: "2025-2026",
     image: "/decode.png",
-    status: "Current Season",
+    status: "Latest Build",
     summary:
       "Our DECODE robot features 5 custom subsystems — adjustable deposit hood, ball-bearing turret, high-capacity intake, sub-second transfer, and a vectoring system for smart artifact routing.",
     highlights: ["5 subsystems", "Real-time SLAM", "Sub-0.7s cycle"],
@@ -365,10 +366,79 @@ export default function RobotPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-lg text-purple-100/60 max-w-2xl mb-12"
           >
-            Four seasons. Four robots. Click any one to see how it was built.
+            Four seasons, four robots &mdash; and a fifth on the bench right
+            now. Click any one to see how it was built.
           </motion.p>
 
           <div className="space-y-3">
+            {/* BIOBUZZ 2026-2027 — the season in progress. Kept out of the
+                pastRobots array on purpose: that renderer needs a robot.image
+                for next/image fill, and there's no render to show yet. */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
+              className="relative rounded-lg border border-amber-500/40 bg-gradient-to-br from-amber-950/30 via-black to-lime-950/20 overflow-hidden"
+            >
+              {/* Honeycomb — nods to the biodiversity theme */}
+              <div
+                className="absolute inset-0 opacity-[0.15] pointer-events-none"
+                style={{
+                  backgroundImage:
+                    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill='none' stroke='%23fbbf24' stroke-width='1'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5z'/%3E%3Cpath d='M13.99 -15.75l13 7.5v15l-13 7.5L1 6.75v-15l12.99-7.5z'/%3E%3Cpath d='M13.99 34.25l13 7.5v15l-13 7.5L1 56.75v-15l12.99-7.5z'/%3E%3C/g%3E%3C/svg%3E\")",
+                }}
+              />
+              <div className="absolute -top-24 -right-12 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
+
+              <div className="relative p-5 lg:p-6">
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-md bg-amber-500/15 border border-amber-500/40 flex items-center justify-center flex-shrink-0">
+                      <Sprout size={18} className="text-amber-400" />
+                    </div>
+                    <div>
+                      <p className="font-mono text-[10px] tracking-[0.2em] text-amber-400/90 mb-1">
+                        2026-2027 &middot; IN DEVELOPMENT
+                      </p>
+                      <h3 className="font-display text-xl lg:text-2xl text-white">
+                        BIOBUZZ
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 border border-lime-500/40 flex-shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
+                    <span className="font-mono text-[10px] tracking-[0.2em] text-lime-300">
+                      NEW SEASON
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-purple-100/70 leading-relaxed mb-5 max-w-3xl">
+                  FIRST kicked off{" "}
+                  <span className="text-amber-200 font-medium">BIOBUZZ</span>{" "}
+                  on September 12 &mdash; a biodiversity-inspired challenge
+                  built around{" "}
+                  <span className="text-amber-200 font-medium">Pollen</span>,
+                  three-inch scoring balls that behave a lot like last
+                  season&apos;s Artifacts. We&apos;re deep in CAD and
+                  prototyping. The robot lands here the moment it&apos;s built.
+                </p>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {["Presented by RTX", "Pollen scoring", "In CAD"].map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[10px] font-mono px-2 py-1 rounded-full bg-amber-900/25 border border-amber-700/50 text-amber-200/90"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
             {pastRobots.map((robot, index) => {
               const isOpen = openSeason === index;
               return (
