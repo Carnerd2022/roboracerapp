@@ -9,58 +9,53 @@
 
 // ─────────────────────────────────────────────────────────────────────────
 //  PRICING CONFIG — this is the block to edit. Everything below it is math.
-//
-//  These rates are PLACEHOLDERS pending the team settling on real numbers.
-//  Material rates are rough retail stock cost per square inch.
 // ─────────────────────────────────────────────────────────────────────────
 
-/** Flat per-job charge covering machine time, electricity and consumables. */
-export const LABOR_FEE_USD = 5;
-
-export type MaterialId = "plywood" | "aluminum" | "acrylic";
+export type MaterialId = "aluminum" | "plywood";
 
 export type ThicknessOption = {
-  /** Shown in the dropdown, and used as the stored value. */
   label: string;
-  /** Stock cost per square inch, charged only when we supply the material. */
-  usdPerSqIn: number;
+  /** In inches — used to work out weight for metal. */
+  inches: number;
 };
+
+/** How the stock is charged for when we supply it. */
+export type MaterialPricing =
+  | { kind: "weight"; usdPerLb: number; densityLbPerIn3: number }
+  | { kind: "area"; usdPerSqIn: number };
 
 export type Material = {
   id: MaterialId;
   name: string;
   blurb: string;
+  /** Flat labour + electricity for a job in this material. */
+  laborUsd: number;
+  pricing: MaterialPricing;
   thicknesses: ThicknessOption[];
 };
 
 export const MATERIALS: Material[] = [
   {
+    id: "aluminum",
+    name: "Aluminium",
+    blurb: "6061 sheet for structural plates, brackets and mounts.",
+    laborUsd: 40,
+    // 6061 runs ~0.0975 lb/in³, so weight comes straight off the part size.
+    pricing: { kind: "weight", usdPerLb: 6.0, densityLbPerIn3: 0.0975 },
+    thicknesses: [{ label: "3 mm", inches: 0.1181 }],
+  },
+  {
     id: "plywood",
     name: "Plywood / MDF",
     blurb: "Jigs, mockups, field elements and practice parts.",
+    laborUsd: 20,
+    // PLACEHOLDER RATE — the team gave labour for wood but not a stock price.
+    // Confirm this before quoting anyone; everything else here is real.
+    pricing: { kind: "area", usdPerSqIn: 0.02 },
     thicknesses: [
-      { label: '1/8"', usdPerSqIn: 0.012 },
-      { label: '1/4"', usdPerSqIn: 0.02 },
-      { label: '1/2"', usdPerSqIn: 0.035 },
-    ],
-  },
-  {
-    id: "aluminum",
-    name: "Aluminum",
-    blurb: "6061 sheet for structural plates, brackets and mounts.",
-    thicknesses: [
-      { label: '1/16"', usdPerSqIn: 0.1 },
-      { label: '1/8"', usdPerSqIn: 0.17 },
-      { label: '1/4"', usdPerSqIn: 0.3 },
-    ],
-  },
-  {
-    id: "acrylic",
-    name: "Acrylic / Polycarbonate",
-    blurb: "Guards, windows, intake plates and light-duty panels.",
-    thicknesses: [
-      { label: '1/8"', usdPerSqIn: 0.055 },
-      { label: '1/4"', usdPerSqIn: 0.095 },
+      { label: '1/8"', inches: 0.125 },
+      { label: '1/4"', inches: 0.25 },
+      { label: '1/2"', inches: 0.5 },
     ],
   },
 ];
@@ -101,12 +96,14 @@ export type QuoteInput = {
   widthIn: number;
   heightIn: number;
   quantity: number;
-  /** True when the requester brings their own stock, so we charge labor only. */
+  /** True when the requester brings their own stock, so we charge labour only. */
   requesterSuppliesMaterial: boolean;
 };
 
 export type Quote = {
   areaSqIn: number;
+  /** Only meaningful for materials priced by weight. */
+  weightLb: number | null;
   laborUsd: number;
   materialUsd: number;
   totalUsd: number;
@@ -144,13 +141,25 @@ export function estimateQuote(input: QuoteInput): Quote | null {
   }
 
   const areaSqIn = round2(widthIn * heightIn * quantity);
-  const laborUsd = LABOR_FEE_USD;
-  const materialUsd = input.requesterSuppliesMaterial
-    ? 0
-    : round2(areaSqIn * thickness.usdPerSqIn);
+  const laborUsd = material.laborUsd;
+
+  let weightLb: number | null = null;
+  let materialUsd = 0;
+
+  if (material.pricing.kind === "weight") {
+    weightLb = round2(
+      areaSqIn * thickness.inches * material.pricing.densityLbPerIn3
+    );
+    if (!input.requesterSuppliesMaterial) {
+      materialUsd = round2(weightLb * material.pricing.usdPerLb);
+    }
+  } else if (!input.requesterSuppliesMaterial) {
+    materialUsd = round2(areaSqIn * material.pricing.usdPerSqIn);
+  }
 
   return {
     areaSqIn,
+    weightLb,
     laborUsd,
     materialUsd,
     totalUsd: round2(laborUsd + materialUsd),
@@ -160,3 +169,6 @@ export function estimateQuote(input: QuoteInput): Quote | null {
 export function formatUsd(n: number): string {
   return `$${n.toFixed(2)}`;
 }
+
+/** Cheapest labour on offer, for marketing copy. */
+export const MIN_LABOR_USD = Math.min(...MATERIALS.map((m) => m.laborUsd));

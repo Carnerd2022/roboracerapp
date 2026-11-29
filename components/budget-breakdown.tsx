@@ -69,7 +69,7 @@ export function BudgetBreakdown() {
   return (
     <div className="rounded-2xl bg-ink-raised ring-1 ring-white/10 p-6 lg:p-9">
       {/* Proportional bar — each block is its real share of the year. */}
-      <div className="flex gap-1.5 h-20 lg:h-24 mb-9">
+      <div className="flex gap-1 sm:gap-1.5 h-16 sm:h-20 lg:h-24 mb-8 lg:mb-9">
         {BUDGET.map((b) => (
           <button
             key={b.id}
@@ -77,8 +77,8 @@ export function BudgetBreakdown() {
             onClick={() => setSelected(b.id)}
             aria-pressed={b.id === selected}
             title={`${b.label} — ${usd(b.amount)}`}
-            style={{ flexGrow: b.amount, backgroundColor: b.swatch }}
-            className={`rounded-lg transition-all duration-300 ${
+            style={{ flexGrow: b.amount, flexBasis: 0, backgroundColor: b.swatch }}
+            className={`min-w-[14px] rounded-md sm:rounded-lg transition-all duration-300 ${
               b.id === selected
                 ? "opacity-100 scale-y-110"
                 : "opacity-55 hover:opacity-80"

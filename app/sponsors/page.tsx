@@ -25,21 +25,21 @@ export default function SponsorsPage() {
         </p>
 
         {/* The number everything else on this page is about */}
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-y border-line-ink py-10 mb-28">
-          <div className="lg:col-span-2">
-            <dd className="font-display font-bold leading-none text-5xl lg:text-7xl text-accent-bright tabular-nums">
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 sm:gap-x-8 gap-y-10 border-y border-line-ink py-10 mb-28">
+          <div className="col-span-2">
+            <dd className="font-display font-bold leading-none text-[2.75rem] sm:text-6xl lg:text-7xl text-accent-bright tabular-nums">
               $28,000
             </dd>
             <dt className="eyebrow text-on-ink-dim mt-3">What a season costs</dt>
           </div>
           <div>
-            <dd className="font-display font-bold leading-none text-4xl lg:text-5xl tabular-nums">
+            <dd className="font-display font-bold leading-none text-3xl sm:text-4xl lg:text-5xl tabular-nums">
               {sponsors.length}
             </dd>
             <dt className="eyebrow text-on-ink-dim mt-3">Backers this year</dt>
           </div>
           <div>
-            <dd className="font-display font-bold leading-none text-4xl lg:text-5xl tabular-nums">
+            <dd className="font-display font-bold leading-none text-3xl sm:text-4xl lg:text-5xl tabular-nums">
               $50
             </dd>
             <dt className="eyebrow text-on-ink-dim mt-3">Lowest tier</dt>

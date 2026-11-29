@@ -4,7 +4,6 @@ import { useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Scissors,
-  Ruler,
   Layers,
   Package,
   Upload,
@@ -19,7 +18,7 @@ import {
 } from "lucide-react";
 import {
   ACCEPTED_FILE_EXTENSIONS,
-  LABOR_FEE_USD,
+  MIN_LABOR_USD,
   MATERIALS,
   MAX_PART_IN,
   MAX_QUANTITY,
@@ -33,7 +32,6 @@ import {
 const MATERIAL_ICONS = {
   plywood: Layers,
   aluminum: Package,
-  acrylic: Ruler,
 } as const;
 
 const STEPS = [
@@ -55,7 +53,7 @@ export default function ServicesPage() {
   const formRef = useRef<HTMLFormElement>(null);
 
   const [materialId, setMaterialId] = useState<MaterialId>("plywood");
-  const [thickness, setThickness] = useState(MATERIALS[0].thicknesses[1].label);
+  const [thickness, setThickness] = useState(MATERIALS[0].thicknesses[0].label);
   const [requesterSupplies, setRequesterSupplies] = useState(true);
   const [widthIn, setWidthIn] = useState("6");
   const [heightIn, setHeightIn] = useState("4");
@@ -165,13 +163,13 @@ export default function ServicesPage() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg lg:text-xl text-on-ink-dim max-w-3xl leading-relaxed mb-16"
         >
-          Not every team has a shop. We do &mdash; so we cut wood, aluminum and
-          acrylic for other FIRST teams at cost. Bring your own stock and you
-          only cover the{" "}
+          Not every team has a shop. We do &mdash; so we cut wood and 6061
+          aluminium for other FIRST teams at cost. Bring your own stock and you
+          only cover machine time and electricity, from{" "}
           <span className="text-white font-medium">
-            {formatUsd(LABOR_FEE_USD)}
+            {formatUsd(MIN_LABOR_USD)}
           </span>{" "}
-          that machine time and electricity run us.
+          a job.
         </motion.p>
 
         {/* Capability cards */}
@@ -325,7 +323,7 @@ export default function ServicesPage() {
                   checked={requesterSupplies}
                   onChange={() => setRequesterSupplies(true)}
                   title="I'll bring my own stock"
-                  detail={`You only pay the ${formatUsd(LABOR_FEE_USD)} labor fee.`}
+                  detail={`You only pay the ${formatUsd(material.laborUsd)} labour fee for ${material.name.toLowerCase()}.`}
                 />
                 <RadioCard
                   name="materialSource"
@@ -536,11 +534,12 @@ export default function ServicesPage() {
                     </div>
                     <p className="text-sm text-on-ink-dim mb-6">
                       {quote.areaSqIn} sq in of {material.name.toLowerCase()}
+                      {quote.weightLb !== null && ` · ${quote.weightLb} lb`}
                     </p>
 
                     <dl className="space-y-2 text-sm border-t border-line-ink pt-4">
                       <Row
-                        label="Labor & electricity"
+                        label="Labour & electricity"
                         value={formatUsd(quote.laborUsd)}
                       />
                       <Row

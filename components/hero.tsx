@@ -12,24 +12,24 @@ import { LunalaViewer } from "@/components/lunala-viewer";
  */
 export function Hero() {
   return (
-    <section className="section-ink relative min-h-screen w-full overflow-hidden">
+    <section className="section-ink relative w-full overflow-hidden lg:min-h-screen">
       {/* The machine, centre stage */}
       <LunalaViewer
-        className="absolute inset-0 z-10"
-        stageClassName="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[86vw] lg:w-[58vw]"
-        controlsClassName="absolute right-6 lg:right-12 bottom-32 lg:bottom-28 w-[min(420px,80vw)] justify-end"
+        className="relative px-6 pt-28 lg:p-0 lg:absolute lg:inset-0 lg:z-10"
+        stageClassName="mx-auto w-full max-w-[440px] lg:max-w-none lg:absolute lg:left-1/2 lg:top-[44%] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:w-[min(58vw,72vh)]"
+        controlsClassName="mt-5 lg:mt-0 lg:absolute lg:right-12 lg:bottom-[12vh] lg:w-[min(420px,40vw)] lg:justify-end"
       />
 
       {/* Name across the machine — the outline reads through it */}
       <span
         aria-hidden="true"
-        className="wordmark-outline pointer-events-none select-none absolute z-20 left-1/2 -translate-x-1/2 top-[42%] -translate-y-1/2 font-display font-bold leading-none tracking-[-0.03em] text-[19vw] whitespace-nowrap"
+        className="wordmark-outline pointer-events-none select-none absolute z-20 left-1/2 -translate-x-1/2 top-[22%] lg:top-[42%] -translate-y-1/2 font-display font-bold leading-none tracking-[-0.03em] text-[19vw] whitespace-nowrap"
       >
         LUNALA
       </span>
 
       {/* Copy, deliberately small against the robot */}
-      <div className="absolute z-30 inset-x-0 bottom-0 px-6 lg:px-12 pb-12 lg:pb-14">
+      <div className="relative z-30 px-6 lg:px-12 pt-10 pb-14 lg:pt-0 lg:absolute lg:inset-x-0 lg:bottom-0 lg:pb-[6vh]">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -62,15 +62,6 @@ export function Hero() {
             </div>
           </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-sm text-on-ink-dim/70 lg:text-right hidden lg:block max-w-[15rem]"
-          >
-            Drag Lunala to turn it. Move your cursor over it to see the CAD
-            underneath.
-          </motion.p>
         </div>
       </div>
     </section>

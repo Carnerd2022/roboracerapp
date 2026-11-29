@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { LABOR_FEE_USD, formatUsd } from "@/lib/cut-pricing";
+import { MIN_LABOR_USD, formatUsd } from "@/lib/cut-pricing";
 
 /**
  * Home-page band for the cut service, aimed at other FIRST teams who don't
@@ -27,10 +27,11 @@ export function ServicesBanner() {
             No shop? Send us the file.
           </h2>
           <p className="text-lg text-on-ink-dim leading-relaxed max-w-xl">
-            We cut wood, aluminium and acrylic for other FIRST teams at cost.
-            Bring your own stock and it&apos;s just{" "}
-            <span className="text-on-ink">{formatUsd(LABOR_FEE_USD)}</span> for
-            machine time and electricity.
+            We cut wood and 6061 aluminium for other FIRST teams at cost.
+            Bring your own stock and you only cover machine time and
+            electricity — from{" "}
+            <span className="text-on-ink">{formatUsd(MIN_LABOR_USD)}</span> a
+            job.
           </p>
         </div>
 
