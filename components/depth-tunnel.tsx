@@ -18,6 +18,8 @@ export type TunnelShot = {
   src: string;
   title: string;
   meta: string;
+  /** One line of context, shown under the caption. */
+  description?: string;
   /** When set, the frame becomes a link. */
   href?: string;
 };
@@ -43,6 +45,11 @@ function Frame({
   const opacity = useTransform(z, [-3400, -2700, 300, 620], [0, 1, 1, 0]);
   // The photo resolves out of the wireframe outline as it approaches.
   const imageOpacity = useTransform(z, [-1900, -700], [0, 1]);
+  // A frame that has passed the camera is invisible but enormous, and would
+  // otherwise swallow every click meant for the frames behind it.
+  const pointerEvents = useTransform(opacity, (o) =>
+    o > 0.55 ? "auto" : "none"
+  );
 
   const art = (
     <div className="relative aspect-[4/3] border border-white/15 overflow-hidden">
@@ -65,7 +72,7 @@ function Frame({
 
   return (
     <motion.figure
-      style={{ z, opacity, x: `${side * 46}%`, y: `${side * -5}%` }}
+      style={{ z, opacity, pointerEvents, x: `${side * 46}%`, y: `${side * -5}%` }}
       className="absolute inset-0 m-auto h-fit w-[74vw] lg:w-[38vw] will-change-transform"
     >
       {shot.href ? (
@@ -120,6 +127,11 @@ export function DepthTunnel({
                   <div className="mt-3">
                     <p className="font-display text-lg">{s.title}</p>
                     <p className="eyebrow text-on-ink-dim mt-1">{s.meta}</p>
+                    {s.description && (
+                      <p className="text-on-ink-dim text-sm leading-relaxed mt-2">
+                        {s.description}
+                      </p>
+                    )}
                   </div>
                 </>
               );
@@ -171,6 +183,11 @@ export function DepthTunnel({
               {shot.title}
             </h3>
             <p className="eyebrow text-on-ink-dim mt-3">{shot.meta}</p>
+            {shot.description && (
+              <p className="text-on-ink-dim leading-relaxed mt-3 max-w-sm lg:ml-auto">
+                {shot.description}
+              </p>
+            )}
           </motion.div>
         </div>
 
