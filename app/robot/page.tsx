@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -81,15 +81,27 @@ const goals = [
 // Drop CAD renders into public/robots/decode.png, into-the-deep.png, etc.
 const pastRobots = [
   {
+    slug: "lunala",
+    season: "LUNALA",
+    year: "2026-2027",
+    image: "/lunala-solid-v2.png",
+    status: "Current Season",
+    summary:
+      "This season's machine for BIOBUZZ, designed in Onshape and built in-house — a turret-mounted shooter on a belt drive, over a laser-cut and machined frame.",
+    highlights: ['15.3" × 23.6" footprint', "Turret + shooter", "Built from our CAD"],
+  },
+  {
+    slug: "decode",
     season: "DECODE",
     year: "2025-2026",
     image: "/decode.png",
-    status: "Latest Build",
+    status: "Past Season",
     summary:
       "Our DECODE robot features 5 custom subsystems — adjustable deposit hood, ball-bearing turret, high-capacity intake, sub-second transfer, and a vectoring system for smart artifact routing.",
     highlights: ["5 subsystems", "Real-time SLAM", "Sub-0.7s cycle"],
   },
   {
+    slug: "into-the-deep",
     season: "INTO THE DEEP",
     year: "2024-2025",
     image: "/into.png",
@@ -99,6 +111,7 @@ const pastRobots = [
     highlights: ["Scoring arm", "Dual game-piece handling", "Think Award winner"],
   },
   {
+    slug: "centerstage",
     season: "CENTERSTAGE",
     year: "2023-2024",
     image: "/robots/centerstage.png",
@@ -108,6 +121,7 @@ const pastRobots = [
     highlights: ["Linear slides", "Pixel stacking", "Fast autonomous"],
   },
   {
+    slug: "power-play",
     season: "POWER PLAY",
     year: "2022-2023",
     image: "/power.png",
@@ -120,6 +134,23 @@ const pastRobots = [
 
 export default function RobotPage() {
   const [openSeason, setOpenSeason] = useState<number | null>(0);
+
+  // Cards on the home page link here as /robot#decode etc.
+  useEffect(() => {
+    const slug = window.location.hash.replace("#", "");
+    if (!slug) return;
+    const index = pastRobots.findIndex((r) => r.slug === slug);
+    if (index < 0) return;
+    // The hash is only readable on the client, so opening the right entry has
+    // to happen after mount — there is no render-time source for it.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setOpenSeason(index);
+    // Wait for the entry to expand, or we scroll to where it used to be.
+    const timer = setTimeout(() => {
+      document.getElementById(slug)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 260);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <div className="relative min-h-screen pt-32 pb-24">
@@ -432,7 +463,8 @@ export default function RobotPage() {
               return (
                 <div
                   key={robot.season}
-                  className="rounded-lg ring-1 ring-white/5 bg-ink-raised overflow-hidden transition-colors"
+                  id={robot.slug}
+                  className="rounded-lg ring-1 ring-white/5 bg-ink-raised overflow-hidden transition-colors scroll-mt-28"
                 >
                   <button
                     onClick={() => setOpenSeason(isOpen ? null : index)}

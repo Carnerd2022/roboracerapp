@@ -18,9 +18,9 @@ import {
  */
 const SHOTS = [
   { src: "/tunnel/01.webp", title: "Prototyping", meta: "Chassis / Laser-cut mock-up" },
-  { src: "/tunnel/02.webp", title: "Fastening & finalizing", meta: "Frame / Bench assembly" },
-  { src: "/tunnel/03.webp", title: "Turret + shooter assembly", meta: "Turret / Belt drive" },
-  { src: "/tunnel/04.webp", title: "Electrical", meta: "Wiring / REV control system" },
+  { src: "/tunnel/02.webp", title: "Turret + shooter assembly", meta: "Turret / Belt drive" },
+  { src: "/tunnel/03.webp", title: "Electrical", meta: "Wiring / REV control system" },
+  { src: "/tunnel/04.webp", title: "Fastening & finalizing", meta: "Frame / Bench assembly" },
   { src: "/tunnel/05.webp", title: "Final product", meta: "Lunala / From our CAD" },
 ];
 

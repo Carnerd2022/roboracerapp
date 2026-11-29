@@ -121,7 +121,7 @@ export function LunalaViewer({ className = "" }: { className?: string }) {
           <img
             src={`/lunala/v2/s-${frame}.webp`}
             alt="Lunala, our BIOBUZZ 2026–27 competition robot"
-            className="absolute inset-0 w-full h-full object-contain"
+            className="absolute inset-0 w-full h-full object-contain translate-y-[6%]"
             draggable={false}
           />
         ) : (
@@ -130,7 +130,7 @@ export function LunalaViewer({ className = "" }: { className?: string }) {
             alt="Lunala, our BIOBUZZ 2026–27 competition robot"
             fill
             priority
-            className="object-contain"
+            className="object-contain translate-y-[6%]"
             sizes="(max-width: 1024px) 90vw, 46vw"
             draggable={false}
           />
@@ -143,7 +143,7 @@ export function LunalaViewer({ className = "" }: { className?: string }) {
               <img
                 src={`/lunala/v2/c-${frame}.webp`}
                 alt=""
-                className="absolute inset-0 w-full h-full object-contain"
+                className="absolute inset-0 w-full h-full object-contain translate-y-[6%]"
                 draggable={false}
               />
             ) : null
@@ -152,7 +152,7 @@ export function LunalaViewer({ className = "" }: { className?: string }) {
               src="/lunala-cad-v2.png"
               alt=""
               fill
-              className="object-contain"
+              className="object-contain translate-y-[6%]"
               sizes="(max-width: 1024px) 90vw, 46vw"
               draggable={false}
             />

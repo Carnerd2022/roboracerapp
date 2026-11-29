@@ -5,6 +5,7 @@ import { BuildTunnel } from "@/components/build-tunnel";
 import { WhatIsFTC } from "@/components/what-is-ftc";
 import { StatsDashboard } from "@/components/stats-dashboard";
 import { SponsorsCarousel } from "@/components/sponsors-carousel";
+import { RobotYears } from "@/components/robot-years";
 import { CTASection } from "@/components/cta-section";
 
 const IDENTITY = [
@@ -34,6 +35,7 @@ export default function Home() {
       <WhatIsFTC />
       <StatsDashboard />
       <ServicesBanner />
+      <RobotYears />
       <SponsorsCarousel />
       <CTASection />
     </>

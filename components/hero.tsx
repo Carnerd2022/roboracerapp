@@ -9,13 +9,6 @@ import { LunalaViewer } from "@/components/lunala-viewer";
 export function Hero() {
   return (
     <section className="section-ink relative min-h-screen w-full overflow-hidden flex items-center">
-      <span
-        aria-hidden="true"
-        className="wordmark-outline pointer-events-none select-none absolute right-[-3%] top-1/2 -translate-y-1/2 font-display font-bold leading-none tracking-[-0.03em] text-[13vw] hidden lg:block"
-      >
-        LUNALA
-      </span>
-
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-16 lg:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6">
@@ -79,6 +72,15 @@ export function Hero() {
           </motion.div>
         </div>
       </div>
+
+      {/* Sits ABOVE the robot: the outline crosses over it so the name still
+          reads through the machine, rather than hiding behind it. */}
+      <span
+        aria-hidden="true"
+        className="wordmark-outline pointer-events-none select-none absolute z-20 right-[-3%] top-[46%] -translate-y-1/2 font-display font-bold leading-none tracking-[-0.03em] text-[13vw] hidden lg:block"
+      >
+        LUNALA
+      </span>
     </section>
   );
 }
