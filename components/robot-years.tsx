@@ -49,7 +49,8 @@ export function RobotYears() {
   return (
     <DepthTunnel
       shots={ROBOTS}
-      runway="h-[460vh]"
+      runway="h-[400vh]"
+      edgeLabel="2022 → 2027 · Five seasons"
       header={
         <>
           <p className="eyebrow text-accent-bright mb-5">Every season</p>

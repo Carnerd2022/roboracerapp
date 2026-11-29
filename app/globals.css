@@ -261,10 +261,12 @@ body {
    surface rather than a UI panel. */
 .asphalt {
   background-color: #17151f;
+  /* Fine, low-contrast grain on three mismatched pitches, so it reads as
+     tarmac rather than as a dot pattern. */
   background-image:
-    radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px),
-    radial-gradient(circle at 72% 64%, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px),
-    radial-gradient(circle at 44% 88%, rgba(0, 0, 0, 0.5) 0 2px, transparent 2px),
+    radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.016) 0 0.5px, transparent 0.5px),
+    radial-gradient(circle at 72% 64%, rgba(255, 255, 255, 0.012) 0 0.5px, transparent 0.5px),
+    radial-gradient(circle at 44% 88%, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px),
     linear-gradient(180deg, #1b1826 0%, #15131e 60%, #110f19 100%);
-  background-size: 23px 23px, 31px 31px, 47px 47px, 100% 100%;
+  background-size: 11px 13px, 17px 19px, 29px 23px, 100% 100%;
 }

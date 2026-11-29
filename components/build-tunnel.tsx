@@ -13,5 +13,11 @@ const SHOTS: TunnelShot[] = [
 ];
 
 export function BuildTunnel() {
-  return <DepthTunnel shots={SHOTS} />;
+  return (
+    <DepthTunnel
+      shots={SHOTS}
+      runway="h-[430vh]"
+      edgeLabel="Bench → Field · Lunala build"
+    />
+  );
 }

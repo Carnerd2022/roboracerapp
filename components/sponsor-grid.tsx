@@ -38,58 +38,38 @@ export function SponsorGrid() {
 
   return (
     <div className="relative overflow-hidden rounded-2xl ring-1 ring-white/10 asphalt">
-      {/* painted centre line running down the grid */}
+      {/* Start line across the front of the grid — the one piece of paint that
+          isn't a box. No centre line: the boxes are the grid. */}
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-0 bottom-0 w-[3px] -translate-x-1/2 opacity-40"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(to bottom, rgba(255,255,255,0.65) 0 34px, transparent 34px 72px)",
-        }}
+        className="absolute inset-x-0 top-7 h-[3px] bg-white/55"
       />
-      {/* track edges */}
-      <div aria-hidden="true" className="absolute left-4 lg:left-8 top-0 bottom-0 w-px bg-white/15" />
-      <div aria-hidden="true" className="absolute right-4 lg:right-8 top-0 bottom-0 w-px bg-white/15" />
 
-      <ol className="relative grid grid-cols-2 gap-x-6 lg:gap-x-16 px-8 lg:px-16 pt-14 pb-20">
+      <ol className="relative grid grid-cols-2 gap-x-5 sm:gap-x-8 lg:gap-x-14 gap-y-0 px-5 sm:px-8 lg:px-14 pt-16 pb-16">
         {slots.map((slot, i) => {
           const position = i + 1;
           // Every other box sits half a length back, the way a real grid staggers.
-          const stagger = i % 2 === 1 ? "mt-20 lg:mt-28" : "";
+          const stagger = i % 2 === 1 ? "mt-16 lg:mt-24" : "";
 
           return (
-            <li key={`${slot.kind}-${i}`} className={stagger}>
-              <div className="relative">
-                <div className="flex items-baseline justify-between gap-3 mb-2">
-                  <span className="font-display font-bold text-xl lg:text-2xl text-white/35 tabular-nums tracking-tight">
-                    {position}
+            <li key={`${slot.kind}-${i}`} className={`${stagger} mb-8 lg:mb-12`}>
+              <div className="flex items-baseline justify-between gap-3 mb-2.5">
+                <span className="font-display font-bold text-lg lg:text-2xl text-white/40 tabular-nums tracking-tight">
+                  {position}
+                </span>
+                {slot.first && (
+                  <span className="eyebrow text-accent-bright text-right">
+                    {slot.tierName}
                   </span>
-                  {slot.first && (
-                    <span className="eyebrow text-accent-bright text-right">
-                      {slot.tierName}
-                    </span>
-                  )}
-                </div>
-
-                {/* Paint on the tarmac: heavy side lines, a start line across
-                    the front, open at the rear — the shape of a real grid box. */}
-                <div className="relative border-x-[6px] border-t-[6px] border-white/70 px-2.5 pt-2.5 pb-0">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-[6px] left-0 h-[6px] w-7 bg-white/70"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-[6px] right-0 h-[6px] w-7 bg-white/70"
-                  />
-                  {slot.kind === "sponsor" ? (
-                    <SponsorCar sponsor={slot.sponsor} tier={slot.tier} />
-                  ) : (
-                    <OpenBox amount={slot.amount} tier={slot.tier} />
-                  )}
-                  <span aria-hidden="true" className="block h-2.5" />
-                </div>
+                )}
               </div>
+
+              {/* One solid painted box per slot, logo inside it. */}
+              {slot.kind === "sponsor" ? (
+                <SponsorBox sponsor={slot.sponsor} tier={slot.tier} />
+              ) : (
+                <OpenBox amount={slot.amount} tier={slot.tier} />
+              )}
             </li>
           );
         })}
@@ -100,23 +80,29 @@ export function SponsorGrid() {
 
 /** Higher tiers take a longer box, so the pecking order is visible at a glance. */
 const BOX_HEIGHT: Record<TierId, string> = {
-  pole: "h-[150px] lg:h-[170px]",
-  "front-row": "h-[130px] lg:h-[146px]",
-  grid: "h-[118px] lg:h-[132px]",
-  "pit-crew": "h-[104px] lg:h-[116px]",
+  pole: "h-[136px] sm:h-[150px] lg:h-[172px]",
+  "front-row": "h-[120px] sm:h-[132px] lg:h-[148px]",
+  grid: "h-[108px] sm:h-[120px] lg:h-[134px]",
+  "pit-crew": "h-[96px] sm:h-[106px] lg:h-[118px]",
 };
 
-function SponsorCar({ sponsor, tier }: { sponsor: Sponsor; tier: TierId }) {
+/** The painted rectangle: solid white rule on all four sides, nothing else. */
+const BOX_PAINT =
+  "relative block w-full border-[3px] lg:border-[4px] border-white/75 bg-white/[0.02]";
+
+function SponsorBox({ sponsor, tier }: { sponsor: Sponsor; tier: TierId }) {
   const inner = (
-    <Image
-      src={sponsor.logo}
-      alt={sponsor.name}
-      fill
-      className="object-contain p-5"
-      sizes="(max-width: 768px) 42vw, 30vw"
-    />
+    <span className="absolute inset-[9px] lg:inset-[11px] block bg-paper-raised">
+      <Image
+        src={sponsor.logo}
+        alt={sponsor.name}
+        fill
+        className="object-contain p-4 lg:p-5"
+        sizes="(max-width: 768px) 44vw, 30vw"
+      />
+    </span>
   );
-  const cls = `relative block w-full bg-paper-raised ${BOX_HEIGHT[tier]} transition-opacity hover:opacity-90`;
+  const cls = `${BOX_PAINT} ${BOX_HEIGHT[tier]} transition-colors hover:border-accent-bright`;
 
   return sponsor.url ? (
     <a
@@ -137,9 +123,9 @@ function OpenBox({ amount, tier }: { amount: string; tier: TierId }) {
   return (
     <Link
       href="#tiers"
-      className={`group grid place-items-center w-full text-center bg-white/[0.03] hover:bg-white/[0.06] transition-colors ${BOX_HEIGHT[tier]}`}
+      className={`${BOX_PAINT} ${BOX_HEIGHT[tier]} group grid place-items-center text-center border-dashed border-white/45 hover:border-accent-bright transition-colors`}
     >
-      <span className="px-4">
+      <span className="px-3">
         <span className="block eyebrow text-on-ink-dim group-hover:text-accent-bright transition-colors">
           This could be you
         </span>
