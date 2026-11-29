@@ -239,7 +239,7 @@ body {
    rather than JS so the compositor owns it — a rAF-throttled tab can't leave
    the veil stuck over the page. */
 @keyframes route-veil {
-  0%, 52% { opacity: 1; }
+  0%, 68% { opacity: 1; }
   100% { opacity: 0; visibility: hidden; }
 }
 @keyframes route-car {
@@ -248,11 +248,23 @@ body {
   100% { transform: translate(130vw, -50%); }
 }
 .route-veil {
-  animation: route-veil 620ms ease-out forwards;
+  animation: route-veil 1450ms ease-out forwards;
 }
 .route-car {
-  animation: route-car 600ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: route-car 1250ms cubic-bezier(0.22, 0.4, 0.2, 1) forwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .route-veil, .route-car { animation: none; opacity: 0; visibility: hidden; }
+}
+
+/* Tarmac. Layered speckle over a dark base so the grid reads as a road
+   surface rather than a UI panel. */
+.asphalt {
+  background-color: #17151f;
+  background-image:
+    radial-gradient(circle at 18% 26%, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px),
+    radial-gradient(circle at 72% 64%, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px),
+    radial-gradient(circle at 44% 88%, rgba(0, 0, 0, 0.5) 0 2px, transparent 2px),
+    linear-gradient(180deg, #1b1826 0%, #15131e 60%, #110f19 100%);
+  background-size: 23px 23px, 31px 31px, 47px 47px, 100% 100%;
 }

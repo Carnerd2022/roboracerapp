@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { tiers } from "@/lib/sponsors";
 import { Mail, MapPin, Send, ChevronDown, Building2, Handshake, Users, Sparkles, Copy, Check, Loader2 } from "lucide-react";
 
 const TEAM_EMAIL = "roboracers@risefnd.org";
@@ -53,14 +55,36 @@ const faqs = [
 ];
 
 export default function ContactPage() {
+  return (
+    <Suspense fallback={null}>
+      <ContactForm />
+    </Suspense>
+  );
+}
+
+function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [reason, setReason] = useState("General inquiry");
+  const [tier, setTier] = useState("");
   const [message, setMessage] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+
+  const searchParams = useSearchParams();
+  const tierParam = searchParams.get("tier");
+
+  useEffect(() => {
+    if (!tierParam) return;
+    if (!tiers.some((t) => t.id === tierParam)) return;
+    // Only readable on the client, so it can't be an initial state value
+    // without risking a hydration mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setReason("Sponsorship");
+    setTier(tierParam);
+  }, [tierParam]);
 
   const copyEmail = async () => {
     try {
@@ -97,6 +121,9 @@ export default function ContactPage() {
           name,
           email,
           reason,
+          ...(reason === "Sponsorship" && tier
+            ? { tier: tiers.find((t) => t.id === tier)?.name ?? tier }
+            : {}),
           message,
           _subject: `[RoboRacers] ${reason} — ${name || "New message"}`,
         }),
@@ -240,6 +267,26 @@ export default function ContactPage() {
                 <option>Press / Media</option>
               </select>
             </div>
+
+            {reason === "Sponsorship" && (
+              <div className="mb-4">
+                <label className="block font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-2">
+                  TIER
+                </label>
+                <select
+                  value={tier}
+                  onChange={(e) => setTier(e.target.value)}
+                  className="w-full px-4 py-3 rounded-md bg-black/60 ring-1 ring-white/5 outline-none text-white transition-colors"
+                >
+                  <option value="">Not sure yet</option>
+                  {tiers.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name} — {t.amount}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             <div className="mb-6">
               <label className="block font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-2">MESSAGE</label>

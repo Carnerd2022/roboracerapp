@@ -37,7 +37,7 @@ export function SponsorGrid() {
   const slots = buildGrid();
 
   return (
-    <div className="relative overflow-hidden rounded-2xl ring-1 ring-white/10 bg-[linear-gradient(180deg,#1a1726_0%,#141220_55%,#100e1a_100%)]">
+    <div className="relative overflow-hidden rounded-2xl ring-1 ring-white/10 asphalt">
       {/* painted centre line running down the grid */}
       <div
         aria-hidden="true"
@@ -61,8 +61,8 @@ export function SponsorGrid() {
             <li key={`${slot.kind}-${i}`} className={stagger}>
               <div className="relative">
                 <div className="flex items-baseline justify-between gap-3 mb-2">
-                  <span className="font-display text-lg lg:text-xl text-white/45 tabular-nums">
-                    P{position}
+                  <span className="font-display font-bold text-xl lg:text-2xl text-white/35 tabular-nums tracking-tight">
+                    {position}
                   </span>
                   {slot.first && (
                     <span className="eyebrow text-accent-bright text-right">
@@ -71,13 +71,23 @@ export function SponsorGrid() {
                   )}
                 </div>
 
-                {/* the painted box on the tarmac */}
-                <div className="border-2 border-white/55 p-2 lg:p-2.5">
+                {/* Paint on the tarmac: heavy side lines, a start line across
+                    the front, open at the rear — the shape of a real grid box. */}
+                <div className="relative border-x-[6px] border-t-[6px] border-white/70 px-2.5 pt-2.5 pb-0">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-[6px] left-0 h-[6px] w-7 bg-white/70"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-[6px] right-0 h-[6px] w-7 bg-white/70"
+                  />
                   {slot.kind === "sponsor" ? (
                     <SponsorCar sponsor={slot.sponsor} tier={slot.tier} />
                   ) : (
                     <OpenBox amount={slot.amount} tier={slot.tier} />
                   )}
+                  <span aria-hidden="true" className="block h-2.5" />
                 </div>
               </div>
             </li>
@@ -126,7 +136,7 @@ function SponsorCar({ sponsor, tier }: { sponsor: Sponsor; tier: TierId }) {
 function OpenBox({ amount, tier }: { amount: string; tier: TierId }) {
   return (
     <Link
-      href="/contact"
+      href="#tiers"
       className={`group grid place-items-center w-full text-center bg-white/[0.03] hover:bg-white/[0.06] transition-colors ${BOX_HEIGHT[tier]}`}
     >
       <span className="px-4">

@@ -73,7 +73,7 @@ export default function SponsorsPage() {
         </section>
 
         {/* Pick a tier */}
-        <section className="mb-32">
+        <section id="tiers" className="mb-32 scroll-mt-28">
           <p className="eyebrow text-accent-bright mb-6">Back the team</p>
           <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-5">
             Pick your place on the grid.

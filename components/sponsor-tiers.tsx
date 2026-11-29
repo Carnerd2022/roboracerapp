@@ -119,7 +119,7 @@ export function SponsorTiers() {
           </AnimatePresence>
 
           <Link
-            href="/contact"
+            href={`/contact?tier=${active.id}`}
             className="group mt-auto inline-flex w-fit items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-bright text-white font-medium rounded-full transition-colors"
           >
             Back us at {active.name}
