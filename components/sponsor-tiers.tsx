@@ -3,56 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { tiers as TIERS } from "@/lib/sponsors";
 
-/**
- * PLACEHOLDER AMOUNTS AND BENEFITS. These are a sensible starting structure,
- * not a decision — confirm the figures and what the team can actually promise
- * before this goes in front of a company.
- */
-const TIERS = [
-  {
-    id: "pole",
-    name: "Pole Position",
-    amount: "$5,000+",
-    blurb: "Front of the grid. Your mark goes everywhere we do.",
-    perks: [
-      "Largest logo on the robot and pit banner",
-      "Named in every match stream and award submission",
-      "Top billing here and on our socials",
-      "A visit from the team and a demo at your site",
-    ],
-  },
-  {
-    id: "front-row",
-    name: "Front Row",
-    amount: "$2,500+",
-    blurb: "Backing a full season of build and competition.",
-    perks: [
-      "Logo on the robot and pit banner",
-      "Named in our engineering notebook",
-      "Featured on the sponsors page",
-      "Season wrap-up report",
-    ],
-  },
-  {
-    id: "grid",
-    name: "Starting Grid",
-    amount: "$1,000+",
-    blurb: "Covers a subsystem, or a weekend of competition.",
-    perks: [
-      "Logo on the pit banner",
-      "Listed on the sponsors page",
-      "Season wrap-up report",
-    ],
-  },
-  {
-    id: "pit-crew",
-    name: "Pit Crew",
-    amount: "$250+",
-    blurb: "Parts, filament, entry fees. Every bit runs the shop.",
-    perks: ["Listed on the sponsors page", "Thanked on our socials"],
-  },
-];
 
 export function SponsorTiers() {
   const [selected, setSelected] = useState(TIERS[0].id);

@@ -1,32 +1,36 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { sponsors } from "@/lib/sponsors";
+import { sponsors, sponsorsInTier, tiers, type Sponsor } from "@/lib/sponsors";
 import { SponsorTiers } from "@/components/sponsor-tiers";
 import { BudgetBreakdown } from "@/components/budget-breakdown";
 
-const pole = sponsors.filter((s) => s.rank === "pole");
-const grid = sponsors.filter((s) => s.rank === "grid");
+/** Higher tiers get bigger tiles, so the grid reads as a ranking. */
+const TILE_HEIGHT: Record<string, string> = {
+  pole: "h-[200px]",
+  "front-row": "h-[164px]",
+  grid: "h-[150px]",
+  "pit-crew": "h-[124px]",
+};
 
-function Tile({
-  sponsor,
-  large = false,
-}: {
-  sponsor: (typeof sponsors)[number];
-  large?: boolean;
-}) {
+const TILE_COLS: Record<string, string> = {
+  pole: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+  "front-row": "grid-cols-2 lg:grid-cols-4",
+  grid: "grid-cols-2 lg:grid-cols-4",
+  "pit-crew": "grid-cols-2 md:grid-cols-3 lg:grid-cols-5",
+};
+
+function Tile({ sponsor, height }: { sponsor: Sponsor; height: string }) {
   const inner = (
     <Image
       src={sponsor.logo}
       alt={sponsor.name}
       fill
       className="object-contain p-6"
-      sizes={large ? "(max-width: 768px) 90vw, 32vw" : "(max-width: 768px) 45vw, 22vw"}
+      sizes="(max-width: 768px) 45vw, 22vw"
     />
   );
-  const cls = `relative bg-paper-raised rounded-xl border border-white/10 transition-colors hover:border-accent/50 ${
-    large ? "h-[200px]" : "h-[132px]"
-  }`;
+  const cls = `relative bg-paper-raised rounded-xl border border-white/10 transition-colors hover:border-accent/50 ${height}`;
 
   return sponsor.url ? (
     <a
@@ -40,6 +44,22 @@ function Tile({
     </a>
   ) : (
     <div className={cls}>{inner}</div>
+  );
+}
+
+/** An unfilled place in a tier. */
+function OpenSlot({ height }: { height: string }) {
+  return (
+    <Link
+      href="/contact"
+      className={`group relative rounded-xl border border-dashed border-white/15 hover:border-accent/60 grid place-items-center text-center transition-colors ${height}`}
+    >
+      <span className="px-4">
+        <span className="block eyebrow text-on-ink-dim group-hover:text-accent-bright transition-colors">
+          This could be you
+        </span>
+      </span>
+    </Link>
   );
 }
 
@@ -60,33 +80,38 @@ export default function SponsorsPage() {
           Funding is coordinated through our nonprofit, RISE Foundation.
         </p>
 
-        {/* Ranked: the largest backers first, at size */}
-        <section className="mb-28">
-          <p className="eyebrow text-accent-bright mb-6">Pole position</p>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-10">
-            Our largest backers.
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {pole.map((s) => (
-              <Tile key={s.name} sponsor={s} large />
-            ))}
-          </div>
-        </section>
+        {/* The grid, ranked by tier */}
+        {tiers.map((tier) => {
+          const inTier = sponsorsInTier(tier.id);
+          const open = tier.openSlots ?? 0;
+          if (inTier.length === 0 && open === 0) return null;
+          const height = TILE_HEIGHT[tier.id];
 
-        <section className="mb-32">
-          <p className="eyebrow text-accent-bright mb-6">The grid</p>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-10">
-            And {grid.length} more behind them.
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {grid.map((s) => (
-              <Tile key={s.name} sponsor={s} />
-            ))}
-          </div>
-        </section>
+          return (
+            <section key={tier.id} className="mb-24">
+              <div className="flex items-baseline justify-between gap-6 border-t border-line-ink pt-6 mb-8">
+                <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl">
+                  {tier.name}
+                </h2>
+                <span className="eyebrow text-accent-bright tabular-nums shrink-0">
+                  {tier.amount}
+                </span>
+              </div>
+
+              <div className={`grid ${TILE_COLS[tier.id]} gap-4`}>
+                {inTier.map((s) => (
+                  <Tile key={s.name} sponsor={s} height={height} />
+                ))}
+                {Array.from({ length: open }, (_, i) => (
+                  <OpenSlot key={`open-${tier.id}-${i}`} height={height} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
 
         {/* Where the money actually goes */}
-        <section className="mb-32">
+        <section className="mb-32 mt-32">
           <p className="eyebrow text-accent-bright mb-6">Where it goes</p>
           <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-5">
             A season costs about $28,000.
