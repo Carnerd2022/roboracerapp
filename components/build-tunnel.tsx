@@ -13,16 +13,15 @@ import {
 } from "framer-motion";
 
 /**
- * PLACEHOLDER CONTENT. Swap these for real build and event photos — drop the
- * files in public/ and edit this list; nothing below cares what they are.
- * Frames alternate sides automatically by index.
+ * The build, in order. Real photos from the team's own bench and pits, graded
+ * to one look in public/tunnel. Frames alternate sides automatically by index.
  */
 const SHOTS = [
-  { src: "/deck/01.webp", title: "Drivetrain base", meta: "Chassis / The bench / 2022" },
-  { src: "/deck/02.webp", title: "Prototype lift", meta: "Lift / The bench / 2023" },
-  { src: "/deck/03.webp", title: "Scoring arm", meta: "Arm / The bench / 2024" },
-  { src: "/deck/04.webp", title: "Turret assembly", meta: "Turret / The bench / 2025" },
-  { src: "/deck/05.webp", title: "Lunala, assembled", meta: "Full robot / CAD / 2026" },
+  { src: "/tunnel/01.webp", title: "Prototyping", meta: "Chassis / Laser-cut mock-up" },
+  { src: "/tunnel/02.webp", title: "Fastening & finalizing", meta: "Frame / Bench assembly" },
+  { src: "/tunnel/03.webp", title: "Turret + shooter assembly", meta: "Turret / Belt drive" },
+  { src: "/tunnel/04.webp", title: "Electrical", meta: "Wiring / REV control system" },
+  { src: "/tunnel/05.webp", title: "Final product", meta: "Lunala / From our CAD" },
 ];
 
 const PERSPECTIVE = 1100;
