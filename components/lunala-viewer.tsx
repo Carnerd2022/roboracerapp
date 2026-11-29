@@ -20,7 +20,17 @@ const wrap = (n: number) => ((n % FRAMES) + FRAMES) % FRAMES;
  * showing through under the cursor. The frames are ~3.4 MB, so nothing is
  * fetched until someone actually reaches for it.
  */
-export function LunalaViewer({ className = "" }: { className?: string }) {
+export function LunalaViewer({
+  className = "",
+  stageClassName = "w-full",
+  controlsClassName = "mt-4",
+}: {
+  className?: string;
+  /** Sizes and places the robot itself. */
+  stageClassName?: string;
+  /** Sizes and places the drag / CAD control bar, which the hero puts in a corner. */
+  controlsClassName?: string;
+}) {
   const stageRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ x: number; frame: number } | null>(null);
   const requestedRef = useRef(false);
@@ -112,7 +122,7 @@ export function LunalaViewer({ className = "" }: { className?: string }) {
           preload();
           setFrame((f) => wrap(f + (e.key === "ArrowRight" ? 1 : -1)));
         }}
-        className={`relative w-full aspect-[820/701] select-none touch-pan-y [--mx:50%] [--my:50%] ${
+        className={`relative aspect-[820/701] select-none touch-pan-y [--mx:50%] [--my:50%] ${stageClassName} ${
           dragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
@@ -160,7 +170,7 @@ export function LunalaViewer({ className = "" }: { className?: string }) {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-3">
+      <div className={`flex items-center gap-3 ${controlsClassName}`}>
         <RotateCcw size={13} className="text-accent-bright shrink-0" />
         <span className="eyebrow text-on-ink-dim">Drag to rotate</span>
         <span className="flex-1 h-px bg-line-ink" />
