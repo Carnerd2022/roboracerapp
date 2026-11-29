@@ -7,7 +7,6 @@ import {
   Wrench,
   Users,
   Lightbulb,
-  Award,
   ExternalLink,
   GraduationCap,
   FileText,
@@ -209,34 +208,32 @@ const quickStart = [
 export default function ResourcesPage() {
   return (
     <div className="relative min-h-screen pt-32 pb-24">
-      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="h-px w-12 bg-purple-500" />
-          <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+        <div className="mb-8">
+          <span className="eyebrow text-accent-bright">
             Resources // Toolkit
           </span>
         </div>
 
         <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
           The garage,
-          <span className="block text-purple-400 glow-purple">open to everyone.</span>
+          <span className="block text-accent-bright">open to everyone.</span>
         </h1>
 
-        <p className="text-lg lg:text-xl text-purple-100/70 max-w-3xl leading-relaxed mb-16">
+        <p className="text-lg lg:text-xl text-on-ink-dim max-w-3xl leading-relaxed mb-16">
           Whether you&apos;re a new FTC team, a current student, a coach, or just curious about robotics, here&apos;s our curated list of the most useful FTC resources on the web. Everything we wish we had on day one.
         </p>
 
         {/* Quick start */}
         <div className="mb-32">
-          <div className="flex items-center gap-3 mb-4">
-            <Lightbulb size={16} className="text-purple-400" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+          <div className="mb-8">
+            <Lightbulb size={16} className="text-accent-bright" />
+            <span className="eyebrow text-accent-bright">
               Quick Start
             </span>
           </div>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-12">
+          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-12">
             Start your engines.
           </h2>
 
@@ -258,8 +255,8 @@ export default function ResourcesPage() {
                     <h3 className="font-display text-xl text-white">{item.title}</h3>
                     <ExternalLink size={16} className="text-purple-200 mt-1 flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
-                  <p className="text-purple-50/90 text-sm leading-relaxed">{item.description}</p>
-                  <div className="absolute top-3 right-3 font-mono text-[9px] tracking-[0.2em] text-purple-100/70">
+                  <p className="text-on-ink text-sm leading-relaxed">{item.description}</p>
+                  <div className="absolute top-3 right-3 font-mono text-[9px] tracking-[0.2em] text-on-ink-dim">
                     0{index + 1}
                   </div>
                 </a>
@@ -275,8 +272,8 @@ export default function ResourcesPage() {
             return (
               <div key={category.label}>
                 <div className="flex items-center gap-3 mb-3">
-                  <Icon size={18} className="text-purple-400" />
-                  <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+                  <Icon size={18} className="text-accent-bright" />
+                  <span className="eyebrow text-accent-bright">
                     {category.label}
                   </span>
                 </div>
@@ -288,7 +285,7 @@ export default function ResourcesPage() {
                    category.label === "NOTEBOOK & STRATEGY" ? "Tell your story." :
                    "Find your pit crew."}
                 </h3>
-                <p className="text-purple-100/60 mb-8">{category.description}</p>
+                <p className="text-on-ink-dim mb-8">{category.description}</p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {category.links.map((link) => (
@@ -297,16 +294,15 @@ export default function ResourcesPage() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative p-5 rounded-lg bg-gradient-to-br from-purple-950/30 to-black border border-purple-900/50 hover:border-purple-500 transition-all overflow-hidden"
+                      className="group relative p-5 rounded-lg bg-ink-raised ring-1 ring-white/5 transition-all overflow-hidden"
                     >
                       <div className="flex items-start justify-between gap-3 mb-2">
                         <h4 className="font-display text-base text-white group-hover:text-purple-200 transition-colors">
                           {link.name}
                         </h4>
-                        <ExternalLink size={14} className="text-purple-400 mt-1 flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <ExternalLink size={14} className="text-accent-bright mt-1 flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                       </div>
-                      <p className="text-purple-100/60 text-sm leading-relaxed">{link.description}</p>
-                      <div className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full bg-gradient-to-r from-purple-500 to-purple-700 transition-all duration-700" />
+                      <p className="text-on-ink-dim text-sm leading-relaxed">{link.description}</p>
                     </a>
                   ))}
                 </div>
@@ -316,13 +312,13 @@ export default function ResourcesPage() {
         </div>
 
         {/* Footer note */}
-        <div className="mt-24 p-8 rounded-xl border border-purple-900/50 bg-purple-950/20 text-center">
-          <FileText size={24} className="text-purple-400 mx-auto mb-3" />
-          <p className="text-lg text-purple-100/80 max-w-2xl mx-auto">
+        <div className="mt-24 p-8 rounded-xl ring-1 ring-white/5 bg-ink-raised text-center">
+          <FileText size={24} className="text-accent-bright mx-auto mb-3" />
+          <p className="text-lg text-on-ink-dim max-w-2xl mx-auto">
             See a great resource missing from this list?{" "}
             <a
               href="/contact"
-              className="text-purple-300 hover:text-white underline underline-offset-4 transition-colors"
+              className="text-accent-bright hover:text-white underline underline-offset-4 transition-colors"
             >
               Let us know
             </a>{" "}

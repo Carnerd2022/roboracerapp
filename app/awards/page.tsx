@@ -92,17 +92,15 @@ export default function AwardsPage() {
 
   return (
     <div className="relative min-h-screen pt-32 pb-24">
-      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex items-center gap-3 mb-4"
+          className="mb-8"
         >
-          <div className="h-px w-12 bg-purple-500" />
-          <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+          <span className="eyebrow text-accent-bright">
             Awards // The Trophy Case
           </span>
         </motion.div>
@@ -114,14 +112,14 @@ export default function AwardsPage() {
           className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6"
         >
           What we&apos;ve
-          <span className="block text-purple-400 glow-purple">brought home.</span>
+          <span className="block text-accent-bright">brought home.</span>
         </motion.h1>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="max-w-3xl space-y-4 text-lg text-purple-100/70 leading-relaxed mb-10"
+          className="max-w-3xl space-y-4 text-lg text-on-ink-dim leading-relaxed mb-10"
         >
           <p>
             In FIRST Tech Challenge, trophies aren&apos;t just for winning matches. Most
@@ -145,13 +143,12 @@ export default function AwardsPage() {
           {stats.map((s) => (
             <div
               key={s.label}
-              className="relative p-5 rounded-lg bg-gradient-to-br from-purple-950/40 to-black border border-purple-900/50 overflow-hidden"
+              className="relative p-5 rounded-lg bg-ink-raised ring-1 ring-white/5 overflow-hidden"
             >
-              <div className="absolute top-0 left-0 right-0 h-[2px] carbon-fiber opacity-40" />
               <p className="font-display text-4xl font-bold text-white leading-none mb-1">
                 {s.value}
               </p>
-              <p className="font-mono text-[10px] tracking-[0.15em] text-purple-400 uppercase">
+              <p className="font-mono text-[10px] tracking-[0.15em] text-accent-bright uppercase">
                 {s.label}
               </p>
             </div>
@@ -165,7 +162,7 @@ export default function AwardsPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-purple-300 hover:text-white transition-colors mb-20"
+          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-accent-bright hover:text-white transition-colors mb-20"
         >
           <Star size={14} />
           VIEW FULL RECORD ON FTC EVENTS
@@ -182,17 +179,17 @@ export default function AwardsPage() {
               className="mb-8"
             >
               <div className="flex items-center gap-3 mb-3">
-                <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400">
+                <span className="eyebrow text-accent-bright">
                   {season.years}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-purple-900/40 border border-purple-700/50 font-mono text-[10px] text-purple-200">
+                <span className="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px] text-purple-200">
                   {season.awards.length} {season.awards.length === 1 ? "AWARD" : "AWARDS"}
                 </span>
               </div>
               <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-4">
                 {season.name}
               </h2>
-              <p className="text-purple-100/60 max-w-2xl leading-relaxed">{season.blurb}</p>
+              <p className="text-on-ink-dim max-w-2xl leading-relaxed">{season.blurb}</p>
             </motion.div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -207,24 +204,23 @@ export default function AwardsPage() {
                     transition={{ duration: 0.45, delay: 0.05 * ai }}
                     className={`group relative flex flex-col p-6 rounded-lg border transition-all overflow-hidden ${
                       a.highlight
-                        ? "bg-gradient-to-br from-purple-800/40 to-black border-purple-600/60 hover:border-purple-400"
-                        : "bg-gradient-to-br from-purple-950/30 to-black border-purple-900/50 hover:border-purple-500"
+                        ? "bg-gradient-to-br from-purple-800/40 to-black border-accent/50 hover:border-accent"
+                        : "bg-ink-raised border-line-ink"
                     }`}
                   >
-                    <div className="absolute top-0 left-0 right-0 h-[2px] carbon-fiber opacity-40" />
 
                     <div className="flex items-start justify-between mb-5">
                       <div
                         className={`w-11 h-11 rounded-md flex items-center justify-center border transition-all ${
                           a.highlight
                             ? "bg-purple-600 border-purple-400 text-white"
-                            : "bg-purple-900/40 border-purple-700/50 text-purple-300 group-hover:bg-purple-600 group-hover:text-white"
+                            : "bg-white/5 border-line-ink text-accent-bright group-hover:bg-accent group-hover:text-white"
                         }`}
                       >
                         <Icon size={20} />
                       </div>
                       {a.placement && (
-                        <span className="px-2 py-1 rounded bg-black/50 border border-purple-500/40 font-mono text-[10px] tracking-wider text-purple-200">
+                        <span className="px-2 py-1 rounded bg-black/50 border border-accent/50/40 font-mono text-[10px] tracking-wider text-purple-200">
                           {a.placement.toUpperCase()}
                         </span>
                       )}
@@ -233,15 +229,13 @@ export default function AwardsPage() {
                     <h3 className="font-display text-xl font-bold text-white mb-2">
                       {a.award}
                     </h3>
-                    <div className="flex items-center gap-1.5 text-purple-100/60 text-sm mb-4">
-                      <MapPin size={13} className="text-purple-400 shrink-0" />
+                    <div className="flex items-center gap-1.5 text-on-ink-dim text-sm mb-4">
+                      <MapPin size={13} className="text-accent-bright shrink-0" />
                       <span>{a.event}</span>
                     </div>
-                    <p className="text-purple-100/55 text-sm leading-relaxed mt-auto">
+                    <p className="text-on-ink-dim text-sm leading-relaxed mt-auto">
                       {a.note}
                     </p>
-
-                    <div className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full bg-gradient-to-r from-purple-500 to-purple-700 transition-all duration-700" />
                   </motion.div>
                 );
               })}
@@ -259,29 +253,28 @@ export default function AwardsPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="relative rounded-xl overflow-hidden border border-purple-500/60 bg-gradient-to-br from-purple-900/50 to-purple-950/30"
+          className="relative rounded-xl overflow-hidden border border-accent/50 bg-ink-raised to-purple-950/30"
         >
-          <div className="absolute inset-0 carbon-fiber opacity-10" />
           <div className="relative p-8 lg:p-12">
-            <Trophy size={30} className="text-purple-300 mb-4" />
+            <Trophy size={30} className="text-accent-bright mb-4" />
             <h3 className="font-display text-3xl sm:text-4xl font-bold text-white mb-3">
               And we&apos;re just getting started.
             </h3>
-            <p className="text-purple-100/70 max-w-2xl leading-relaxed mb-8">
+            <p className="text-on-ink-dim max-w-2xl leading-relaxed mb-8">
               Every season is a fresh build and a fresh shot at the trophy case. Want to help us
               add to it — or see how these robots came together?
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/robot"
-                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-medium rounded-md transition-all hover:shadow-xl hover:shadow-purple-500/50"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-accent hover:bg-accent-bright text-white font-medium rounded-full transition-all"
               >
                 See the robots
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 href="/sponsors"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-transparent border border-purple-500/50 hover:border-purple-400 hover:bg-purple-900/30 text-purple-100 font-medium rounded-md transition-all"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-transparent border border-accent/50/50 hover:border-accent text-purple-100 font-medium rounded-md transition-all"
               >
                 Support the team
               </Link>

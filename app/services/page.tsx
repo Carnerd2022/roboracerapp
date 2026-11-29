@@ -133,7 +133,6 @@ export default function ServicesPage() {
 
   return (
     <div className="relative min-h-screen pt-32 pb-24">
-      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
         {/* Header */}
@@ -141,10 +140,9 @@ export default function ServicesPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex items-center gap-3 mb-4"
+          className="mb-8"
         >
-          <div className="h-px w-12 bg-purple-500" />
-          <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+          <span className="eyebrow text-accent-bright">
             Services // Fabrication
           </span>
         </motion.div>
@@ -156,7 +154,7 @@ export default function ServicesPage() {
           className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6"
         >
           Send us a file.
-          <span className="block text-purple-400 glow-purple">
+          <span className="block text-accent-bright">
             We&apos;ll cut it.
           </span>
         </motion.h1>
@@ -165,7 +163,7 @@ export default function ServicesPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg lg:text-xl text-purple-100/70 max-w-3xl leading-relaxed mb-16"
+          className="text-lg lg:text-xl text-on-ink-dim max-w-3xl leading-relaxed mb-16"
         >
           Not every team has a shop. We do &mdash; so we cut wood, aluminum and
           acrylic for other FIRST teams at cost. Bring your own stock and you
@@ -187,19 +185,18 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: 0.08 * index }}
-                className="relative p-5 rounded-lg bg-purple-950/20 border border-purple-900/50 overflow-hidden"
+                className="relative p-5 rounded-lg bg-ink-raised ring-1 ring-white/5 overflow-hidden"
               >
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-purple-600" />
-                <Icon size={20} className="text-purple-400 mb-3" />
+                <Icon size={20} className="text-accent-bright mb-3" />
                 <h3 className="font-display text-lg text-white mb-1">
                   {entry.name}
                 </h3>
-                <p className="text-sm text-purple-100/60 mb-3">{entry.blurb}</p>
+                <p className="text-sm text-on-ink-dim mb-3">{entry.blurb}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {entry.thicknesses.map((option) => (
                     <span
                       key={option.label}
-                      className="text-[10px] font-mono px-2 py-1 rounded-full bg-purple-900/30 border border-purple-700/50 text-purple-300"
+                      className="text-[10px] font-mono px-2 py-1 rounded-full bg-white/5 text-accent-bright"
                     >
                       {option.label}
                     </span>
@@ -313,13 +310,13 @@ export default function ServicesPage() {
                 </Field>
               </div>
 
-              <p className="text-xs text-purple-100/50">
+              <p className="text-xs text-on-ink-dim">
                 Use the bounding box of one part &mdash; the largest width and
                 height it occupies. Max {MAX_PART_IN}&quot; on a side.
               </p>
 
               <fieldset className="space-y-2">
-                <legend className="font-mono text-[10px] tracking-[0.2em] text-purple-400 uppercase mb-2">
+                <legend className="font-mono text-[10px] tracking-[0.2em] text-accent-bright uppercase mb-2">
                   Material
                 </legend>
                 <RadioCard
@@ -349,10 +346,10 @@ export default function ServicesPage() {
                   type="file"
                   accept={ACCEPTED_FILE_EXTENSIONS.join(",")}
                   onChange={handleFileChange}
-                  className="w-full text-sm text-purple-100/70 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-purple-600 file:text-white hover:file:bg-purple-500 file:cursor-pointer cursor-pointer"
+                  className="w-full text-sm text-on-ink-dim file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-purple-600 file:text-white hover:file:bg-purple-500 file:cursor-pointer cursor-pointer"
                 />
               </Field>
-              <p className="text-xs text-purple-100/50">
+              <p className="text-xs text-on-ink-dim">
                 {ACCEPTED_FILE_EXTENSIONS.join(", ")} &middot; up to 4 MB
               </p>
 
@@ -381,7 +378,7 @@ export default function ServicesPage() {
                 <div className="relative">
                   <Link2
                     size={16}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-purple-400 pointer-events-none"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-accent-bright pointer-events-none"
                   />
                   <input
                     id="driveLink"
@@ -393,7 +390,7 @@ export default function ServicesPage() {
                   />
                 </div>
               </Field>
-              <p className="text-xs text-purple-100/50">
+              <p className="text-xs text-on-ink-dim">
                 Make sure link sharing is on, or we won&apos;t be able to open
                 it.
               </p>
@@ -443,7 +440,7 @@ export default function ServicesPage() {
                   />
                 </Field>
               </div>
-              <p className="text-xs text-purple-100/50">
+              <p className="text-xs text-on-ink-dim">
                 One of the two is enough &mdash; Discord is usually fastest.
               </p>
 
@@ -463,7 +460,7 @@ export default function ServicesPage() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-purple-600 hover:bg-purple-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold rounded-md transition-all hover:shadow-xl hover:shadow-purple-600/30"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent hover:bg-accent-bright disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold rounded-full transition-all hover:shadow-xl hover:shadow-purple-600/30"
               >
                 {status === "sending" ? (
                   <>
@@ -522,13 +519,12 @@ export default function ServicesPage() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="lg:col-span-2 lg:sticky lg:top-28"
           >
-            <div className="relative rounded-xl border border-purple-900/50 bg-gradient-to-br from-purple-950/50 to-black overflow-hidden">
-              <div className="absolute inset-0 carbon-fiber opacity-10" />
+            <div className="relative rounded-xl ring-1 ring-white/5 bg-ink-raised overflow-hidden">
 
               <div className="relative p-6 lg:p-7">
                 <div className="flex items-center gap-2 mb-6">
-                  <CircleDollarSign size={16} className="text-purple-400" />
-                  <span className="font-mono text-[10px] tracking-[0.25em] text-purple-400 uppercase">
+                  <CircleDollarSign size={16} className="text-accent-bright" />
+                  <span className="font-mono text-[10px] tracking-[0.25em] text-accent-bright uppercase">
                     Estimate
                   </span>
                 </div>
@@ -538,11 +534,11 @@ export default function ServicesPage() {
                     <div className="font-display text-5xl font-bold text-white mb-1 tabular-nums">
                       {formatUsd(quote.totalUsd)}
                     </div>
-                    <p className="text-sm text-purple-100/50 mb-6">
+                    <p className="text-sm text-on-ink-dim mb-6">
                       {quote.areaSqIn} sq in of {material.name.toLowerCase()}
                     </p>
 
-                    <dl className="space-y-2 text-sm border-t border-purple-900/50 pt-4">
+                    <dl className="space-y-2 text-sm border-t border-line-ink pt-4">
                       <Row
                         label="Labor & electricity"
                         value={formatUsd(quote.laborUsd)}
@@ -555,7 +551,7 @@ export default function ServicesPage() {
                         }
                         value={formatUsd(quote.materialUsd)}
                       />
-                      <div className="flex justify-between pt-3 mt-1 border-t border-purple-900/50">
+                      <div className="flex justify-between pt-3 mt-1 border-t border-line-ink">
                         <dt className="font-display text-white">Total</dt>
                         <dd className="font-display text-white tabular-nums">
                           {formatUsd(quote.totalUsd)}
@@ -564,14 +560,14 @@ export default function ServicesPage() {
                     </dl>
                   </>
                 ) : (
-                  <p className="text-purple-100/60 text-sm py-8">
+                  <p className="text-on-ink-dim text-sm py-8">
                     Fill in a material, size and quantity to see an estimate.
                   </p>
                 )}
 
-                <div className="flex gap-2.5 mt-6 pt-5 border-t border-purple-900/50">
-                  <Info size={14} className="text-purple-400 shrink-0 mt-0.5" />
-                  <p className="text-xs text-purple-100/55 leading-relaxed">
+                <div className="flex gap-2.5 mt-6 pt-5 border-t border-line-ink">
+                  <Info size={14} className="text-accent-bright shrink-0 mt-0.5" />
+                  <p className="text-xs text-on-ink-dim leading-relaxed">
                     This is an estimate, not a bill. We&apos;ll confirm the real
                     number with you in Discord before anything gets cut &mdash;
                     complicated parts take longer, and stock prices move.
@@ -602,16 +598,15 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: 0.1 * index }}
-                className="relative p-6 rounded-lg bg-purple-950/20 border border-purple-900/50 overflow-hidden"
+                className="relative p-6 rounded-lg bg-ink-raised ring-1 ring-white/5 overflow-hidden"
               >
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-purple-600" />
-                <div className="font-mono text-[10px] text-purple-500/70 mb-3">
+                <div className="font-mono text-[10px] text-on-ink-dim mb-3">
                   0{index + 1}
                 </div>
                 <h3 className="font-display text-lg text-white mb-2">
                   {step.title}
                 </h3>
-                <p className="text-sm text-purple-100/60 leading-relaxed">
+                <p className="text-sm text-on-ink-dim leading-relaxed">
                   {step.body}
                 </p>
               </motion.div>
@@ -624,7 +619,7 @@ export default function ServicesPage() {
 }
 
 const inputClass =
-  "w-full px-3.5 py-2.5 rounded-md bg-black/50 border border-purple-900/60 text-white placeholder:text-purple-100/30 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/50 transition-colors";
+  "w-full px-3.5 py-2.5 rounded-md bg-black/50 border border-line-ink text-white placeholder:text-on-ink-dim/60 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/50 transition-colors";
 
 function Section({
   icon: Icon,
@@ -638,7 +633,7 @@ function Section({
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2.5 pb-1">
-        <Icon size={16} className="text-purple-400" />
+        <Icon size={16} className="text-accent-bright" />
         <h2 className="font-display text-xl text-white">{title}</h2>
       </div>
       {children}
@@ -659,7 +654,7 @@ function Field({
     <div className="space-y-1.5">
       <label
         htmlFor={htmlFor}
-        className="block font-mono text-[10px] tracking-[0.2em] text-purple-400 uppercase"
+        className="block font-mono text-[10px] tracking-[0.2em] text-accent-bright uppercase"
       >
         {label}
       </label>
@@ -687,8 +682,8 @@ function RadioCard({
     <label
       className={`flex items-start gap-3 p-4 rounded-lg border cursor-pointer transition-colors ${
         checked
-          ? "bg-purple-900/30 border-purple-500/70"
-          : "bg-black/30 border-purple-900/50 hover:border-purple-700/60"
+          ? "bg-white/5 border-accent/60"
+          : "bg-black/30 border-line-ink hover:border-line-ink"
       }`}
     >
       <input
@@ -701,7 +696,7 @@ function RadioCard({
       />
       <span>
         <span className="block text-white text-sm font-medium">{title}</span>
-        <span className="block text-purple-100/60 text-xs mt-0.5">
+        <span className="block text-on-ink-dim text-xs mt-0.5">
           {detail}
         </span>
       </span>
@@ -712,7 +707,7 @@ function RadioCard({
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between">
-      <dt className="text-purple-100/60">{label}</dt>
+      <dt className="text-on-ink-dim">{label}</dt>
       <dd className="text-purple-100/90 tabular-nums">{value}</dd>
     </div>
   );

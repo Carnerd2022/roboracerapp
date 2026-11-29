@@ -1,4 +1,3 @@
-import { F1BuildBackground } from "@/components/f1-build-background";
 import { Hero } from "@/components/hero";
 import { MarqueeBand } from "@/components/marquee-band";
 import { ServicesBanner } from "@/components/services-banner";
@@ -29,7 +28,6 @@ const HONOURS = [
 export default function Home() {
   return (
     <>
-      <F1BuildBackground />
       <Hero />
       <MarqueeBand items={IDENTITY} baseVelocity={1.5} />
       <RobotHighlight />
@@ -40,9 +38,6 @@ export default function Home() {
       <ServicesBanner />
       <SponsorsCarousel />
       <CTASection />
-      {/* Reveal zone: transparent breathing room so the finished F1 build is
-          fully visible between the CTAs and the footer. */}
-      <div className="h-[85vh] w-full" aria-hidden="true" />
     </>
   );
 }

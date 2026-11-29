@@ -212,7 +212,6 @@ const corporateMentors = [
 export default function OutreachPage() {
   return (
     <div className="relative min-h-screen pt-32 pb-24">
-      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
         {/* Header */}
@@ -220,10 +219,9 @@ export default function OutreachPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex items-center gap-3 mb-4"
+          className="mb-8"
         >
-          <div className="h-px w-12 bg-purple-500" />
-          <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+          <span className="eyebrow text-accent-bright">
             Outreach // Vision & Strategy
           </span>
         </motion.div>
@@ -235,7 +233,7 @@ export default function OutreachPage() {
           className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6"
         >
           Breaking barriers.
-          <span className="block text-purple-400 glow-purple">
+          <span className="block text-accent-bright">
             Globally.
           </span>
         </motion.h1>
@@ -244,13 +242,13 @@ export default function OutreachPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg lg:text-xl text-purple-100/70 max-w-3xl leading-relaxed mb-16"
+          className="text-lg lg:text-xl text-on-ink-dim max-w-3xl leading-relaxed mb-16"
         >
           RoboRacers is committed to providing the next generation of engineers
           with hands-on robotics experience in our community and beyond. We
           partner with nonprofits, schools, and individuals to extend quality
           robotics education to{" "}
-          <span className="text-purple-300 font-medium">
+          <span className="text-accent-bright font-medium">
             hundreds of students across the world
           </span>{" "}
           — committed to expanding FIRST, breaking all barriers in the process.
@@ -263,10 +261,9 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <div className="h-px w-12 bg-purple-500" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <span className="eyebrow text-accent-bright">
               Strategy // 4 Action Areas
             </span>
           </motion.div>
@@ -276,7 +273,7 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-12"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-12"
           >
             How we make impact.
           </motion.h2>
@@ -299,7 +296,7 @@ export default function OutreachPage() {
                   <h3 className="font-display text-xl text-white mb-3 tracking-wider">
                     {pillar.label}
                   </h3>
-                  <p className="text-purple-50/90 text-sm leading-relaxed">
+                  <p className="text-on-ink text-sm leading-relaxed">
                     {pillar.description}
                   </p>
                 </motion.div>
@@ -315,10 +312,9 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <div className="h-px w-12 bg-purple-500" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <span className="eyebrow text-accent-bright">
               Connecting with FIRST
             </span>
           </motion.div>
@@ -328,7 +324,7 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-12"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-12"
           >
             Lifting the FIRST community.
           </motion.h2>
@@ -343,27 +339,25 @@ export default function OutreachPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.6, delay: 0.1 * index }}
-                  className="group relative p-7 rounded-lg bg-gradient-to-br from-purple-950/40 to-black border border-purple-900/50 hover:border-purple-500 transition-all overflow-hidden"
+                  className="group relative p-7 rounded-lg bg-ink-raised ring-1 ring-white/5 transition-all overflow-hidden"
                 >
-                  <div className="absolute top-4 right-4 font-mono text-[9px] px-2 py-1 rounded-full bg-purple-900/40 border border-purple-700/50 text-purple-300 tracking-wider">
+                  <div className="absolute top-4 right-4 font-mono text-[9px] px-2 py-1 rounded-full bg-white/5 text-accent-bright tracking-wider">
                     {program.role}
                   </div>
 
-                  <div className="relative w-12 h-12 rounded-md bg-purple-900/40 border border-purple-700/50 flex items-center justify-center mb-5 group-hover:bg-purple-600 group-hover:border-purple-400 transition-all">
+                  <div className="relative w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-5 group-hover:bg-accent group-hover:border-accent transition-all">
                     <Icon
                       size={20}
-                      className="text-purple-300 group-hover:text-white transition-colors"
+                      className="text-accent-bright group-hover:text-white transition-colors"
                     />
                   </div>
 
                   <h3 className="font-display text-xl text-white mb-3">
                     {program.title}
                   </h3>
-                  <p className="text-purple-100/70 text-sm leading-relaxed">
+                  <p className="text-on-ink-dim text-sm leading-relaxed">
                     {program.description}
                   </p>
-
-                  <div className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full bg-gradient-to-r from-purple-500 to-purple-700 transition-all duration-700" />
                 </motion.div>
               );
             })}
@@ -377,10 +371,9 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <div className="h-px w-12 bg-purple-500" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <span className="eyebrow text-accent-bright">
               Educate // Partnerships
             </span>
           </motion.div>
@@ -390,7 +383,7 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-12"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-12"
           >
             Programs that change lives.
           </motion.h2>
@@ -403,22 +396,22 @@ export default function OutreachPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: 0.1 * index }}
-                className="relative p-7 lg:p-9 rounded-lg bg-gradient-to-br from-purple-950/40 to-black border border-purple-900/50 hover:border-purple-500 transition-all overflow-hidden"
+                className="relative p-7 lg:p-9 rounded-lg bg-ink-raised ring-1 ring-white/5 transition-all overflow-hidden"
               >
                 <div className="flex flex-col lg:flex-row gap-6 lg:items-center">
                   <div className="lg:w-1/3">
-                    <p className="font-mono text-[10px] tracking-[0.2em] text-purple-400 mb-2">
+                    <p className="font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-2">
                       {partner.location.toUpperCase()}
                     </p>
                     <h3 className="font-display text-2xl lg:text-3xl text-white mb-2">
                       {partner.name}
                     </h3>
-                    <p className="font-mono text-[11px] text-purple-300/80">
+                    <p className="font-mono text-[11px] text-on-ink-dim">
                       {partner.impact}
                     </p>
                   </div>
-                  <div className="lg:w-2/3 lg:pl-6 lg:border-l border-purple-900/50">
-                    <p className="text-purple-100/70 leading-relaxed">
+                  <div className="lg:w-2/3 lg:pl-6 lg:border-l border-line-ink">
+                    <p className="text-on-ink-dim leading-relaxed">
                       {partner.description}
                     </p>
                   </div>
@@ -435,10 +428,10 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <Globe size={16} className="text-purple-400" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <Globe size={16} className="text-accent-bright" />
+            <span className="eyebrow text-accent-bright">
               Roboreach International
             </span>
           </motion.div>
@@ -448,7 +441,7 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-4"
           >
             Robotics, across borders.
           </motion.h2>
@@ -458,7 +451,7 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg text-purple-100/60 max-w-2xl mb-12"
+            className="text-lg text-on-ink-dim max-w-2xl mb-12"
           >
             Our international education program is dedicated to empowering
             marginalized communities across the world with quality robotics and
@@ -479,7 +472,7 @@ export default function OutreachPage() {
                 <h3 className="font-display text-xl text-white mb-3">
                   {region.region}
                 </h3>
-                <p className="text-purple-50/90 text-sm leading-relaxed">
+                <p className="text-on-ink text-sm leading-relaxed">
                   {region.description}
                 </p>
               </motion.div>
@@ -493,15 +486,13 @@ export default function OutreachPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7 }}
-          className="relative rounded-xl overflow-hidden border border-purple-900/50 mb-32"
+          className="relative rounded-xl overflow-hidden ring-1 ring-white/5 mb-32"
         >
-          <div className="absolute inset-0 carbon-fiber opacity-25" />
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-950/40 via-transparent to-black" />
 
           <div className="relative p-8 lg:p-12">
-            <div className="flex items-center gap-3 mb-4">
-              <Lightbulb size={18} className="text-purple-400" />
-              <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <div className="mb-8">
+              <Lightbulb size={18} className="text-accent-bright" />
+              <span className="eyebrow text-accent-bright">
                 Original Curriculum
               </span>
             </div>
@@ -509,7 +500,7 @@ export default function OutreachPage() {
             <h3 className="font-display text-3xl lg:text-4xl font-bold mb-4">
               {physicsKit.title}
             </h3>
-            <p className="text-purple-100/70 max-w-3xl leading-relaxed mb-8">
+            <p className="text-on-ink-dim max-w-3xl leading-relaxed mb-8">
               {physicsKit.description}
             </p>
 
@@ -517,15 +508,15 @@ export default function OutreachPage() {
               {physicsKit.components.map((c) => (
                 <div
                   key={c.label}
-                  className="p-5 rounded-lg bg-black/50 backdrop-blur-sm border border-purple-900/50"
+                  className="p-5 rounded-lg bg-black/50 backdrop-blur-sm ring-1 ring-white/5"
                 >
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-purple-400 mb-2">
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-2">
                     COMPONENT
                   </p>
                   <p className="font-display text-lg text-white mb-2">
                     {c.label}
                   </p>
-                  <p className="text-purple-100/60 text-sm leading-relaxed">
+                  <p className="text-on-ink-dim text-sm leading-relaxed">
                     {c.detail}
                   </p>
                 </div>
@@ -541,10 +532,9 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <div className="h-px w-12 bg-purple-500" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <span className="eyebrow text-accent-bright">
               Community Projects
             </span>
           </motion.div>
@@ -554,7 +544,7 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-12"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-12"
           >
             Engineering for impact.
           </motion.h2>
@@ -569,19 +559,19 @@ export default function OutreachPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.6, delay: 0.1 * index }}
-                  className="group relative p-7 rounded-lg bg-gradient-to-br from-purple-950/40 to-black border border-purple-900/50 hover:border-purple-500 transition-all overflow-hidden"
+                  className="group relative p-7 rounded-lg bg-ink-raised ring-1 ring-white/5 transition-all overflow-hidden"
                 >
-                  <div className="relative w-12 h-12 rounded-md bg-purple-900/40 border border-purple-700/50 flex items-center justify-center mb-5 group-hover:bg-purple-600 group-hover:border-purple-400 transition-all">
+                  <div className="relative w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-5 group-hover:bg-accent group-hover:border-accent transition-all">
                     <Icon
                       size={20}
-                      className="text-purple-300 group-hover:text-white transition-colors"
+                      className="text-accent-bright group-hover:text-white transition-colors"
                     />
                   </div>
 
                   <h3 className="font-display text-2xl text-white mb-3">
                     {project.name}
                   </h3>
-                  <p className="text-purple-100/70 text-sm leading-relaxed mb-5">
+                  <p className="text-on-ink-dim text-sm leading-relaxed mb-5">
                     {project.description}
                   </p>
 
@@ -589,14 +579,12 @@ export default function OutreachPage() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] font-mono px-2 py-1 rounded-full bg-purple-900/30 border border-purple-700/50 text-purple-300"
+                        className="text-[10px] font-mono px-2 py-1 rounded-full bg-white/5 text-accent-bright"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-
-                  <div className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full bg-gradient-to-r from-purple-500 to-purple-700 transition-all duration-700" />
                 </motion.div>
               );
             })}
@@ -611,10 +599,10 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <Briefcase size={16} className="text-purple-400" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <Briefcase size={16} className="text-accent-bright" />
+            <span className="eyebrow text-accent-bright">
               Industry Collaborations
             </span>
           </motion.div>
@@ -624,7 +612,7 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-4"
           >
             Tapped into the industry.
           </motion.h2>
@@ -634,7 +622,7 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg text-purple-100/60 max-w-3xl mb-12"
+            className="text-lg text-on-ink-dim max-w-3xl mb-12"
           >
             We leveraged our proximity to the world&apos;s leading tech
             companies to build connections that pushed our robot &mdash; and our
@@ -651,13 +639,13 @@ export default function OutreachPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: 0.05 * index }}
-                className="relative p-6 lg:p-7 rounded-lg bg-gradient-to-br from-purple-950/30 to-black border border-purple-900/50 hover:border-purple-500 transition-all overflow-hidden"
+                className="relative p-6 lg:p-7 rounded-lg bg-ink-raised ring-1 ring-white/5 transition-all overflow-hidden"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <Building2 size={14} className="text-purple-400" />
-                      <span className="font-mono text-[10px] tracking-[0.2em] text-purple-400">
+                      <Building2 size={14} className="text-accent-bright" />
+                      <span className="font-mono text-[10px] tracking-[0.2em] text-accent-bright">
                         {mentor.company.toUpperCase()}
                       </span>
                     </div>
@@ -666,11 +654,11 @@ export default function OutreachPage() {
                     </p>
                     <p className="text-purple-200/60 text-sm">{mentor.role}</p>
                   </div>
-                  <div className="lg:pl-6 lg:border-l border-purple-900/50">
-                    <p className="font-mono text-[10px] tracking-[0.2em] text-purple-400 mb-2">
+                  <div className="lg:pl-6 lg:border-l border-line-ink">
+                    <p className="font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-2">
                       WHAT WE WORKED ON
                     </p>
-                    <p className="text-purple-100/70 text-sm leading-relaxed">
+                    <p className="text-on-ink-dim text-sm leading-relaxed">
                       {mentor.goal}
                     </p>
                   </div>
@@ -685,10 +673,10 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="mt-12 p-8 rounded-xl border border-purple-900/50 bg-purple-950/20 text-center"
+            className="mt-12 p-8 rounded-xl ring-1 ring-white/5 bg-ink-raised text-center"
           >
-            <Heart size={24} className="text-purple-400 mx-auto mb-3" />
-            <p className="text-lg text-purple-100/80 max-w-2xl mx-auto italic">
+            <Heart size={24} className="text-accent-bright mx-auto mb-3" />
+            <p className="text-lg text-on-ink-dim max-w-2xl mx-auto italic">
               &ldquo;Through our nonprofit, RISE Foundation, we aim to be a
               model ambassador for FIRST and help spark the next generation of
               teams&apos; journey of STEM.&rdquo;
@@ -702,9 +690,9 @@ export default function OutreachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="mt-12 p-8 rounded-xl border border-purple-900/50 bg-purple-950/20 text-center"
+            className="mt-12 p-8 rounded-xl ring-1 ring-white/5 bg-ink-raised text-center"
           >
-            <Heart size={24} className="text-purple-400 mx-auto mb-3" />
+            <Heart size={24} className="text-accent-bright mx-auto mb-3" />
         
           </motion.div>
         </div>

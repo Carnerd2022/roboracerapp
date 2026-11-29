@@ -1,17 +1,29 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden flex items-end">
-      {/* Transparent so the F1 build scene shows through; the scrims keep the
-          type crisp without washing the whole frame in purple. */}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-ink via-ink/70 to-transparent" />
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-ink via-ink/20 to-transparent" />
+    <section className="section-ink relative min-h-[92vh] w-full overflow-hidden flex items-end">
+      {/* Lunala's wireframe, held well back so it reads as texture, not content */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute right-[-12%] top-[2%] w-[85%] lg:w-[62%] aspect-[1587/1378] opacity-[0.30]">
+          <Image
+            src="/lunala-cad-v2.png"
+            alt=""
+            fill
+            priority
+            className="object-contain"
+            sizes="(max-width: 1024px) 85vw, 62vw"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
+      </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12 pb-20 lg:pb-28 pt-40">
         <motion.p
@@ -54,10 +66,7 @@ export function Hero() {
               className="group inline-flex items-center gap-2 px-7 py-3.5 bg-accent hover:bg-accent-bright text-white font-medium rounded-full transition-colors"
             >
               See the robot
-              <ArrowRight
-                size={17}
-                className="group-hover:translate-x-0.5 transition-transform"
-              />
+              <ArrowRight size={17} className="group-hover:translate-x-0.5 transition-transform" />
             </Link>
             <Link
               href="/sponsors"

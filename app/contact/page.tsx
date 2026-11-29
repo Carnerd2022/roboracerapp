@@ -120,58 +120,56 @@ export default function ContactPage() {
 
   return (
     <div className="relative min-h-screen pt-32 pb-24">
-      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="h-px w-12 bg-purple-500" />
-          <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+        <div className="mb-8">
+          <span className="eyebrow text-accent-bright">
             Contact // Get in Touch
           </span>
         </div>
 
         <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
           Let&apos;s
-          <span className="block text-purple-400 glow-purple">talk shop.</span>
+          <span className="block text-accent-bright">talk shop.</span>
         </h1>
 
-        <p className="text-lg lg:text-xl text-purple-100/70 max-w-3xl leading-relaxed mb-16">
+        <p className="text-lg lg:text-xl text-on-ink-dim max-w-3xl leading-relaxed mb-16">
           Whether you want to sponsor, join, collaborate, or just say hi &mdash; we&apos;d love to hear from you. We typically reply within a few days.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-16">
-          <div className="lg:col-span-1 p-7 rounded-lg bg-gradient-to-br from-purple-950/40 to-black border border-purple-900/50">
+          <div className="lg:col-span-1 p-7 rounded-lg bg-ink-raised ring-1 ring-white/5">
             <div className="flex items-center gap-2 mb-4">
-              <Mail size={16} className="text-purple-400" />
-              <span className="font-mono text-[10px] tracking-[0.2em] text-purple-400">EMAIL US</span>
+              <Mail size={16} className="text-accent-bright" />
+              <span className="font-mono text-[10px] tracking-[0.2em] text-accent-bright">EMAIL US</span>
             </div>
             <p className="font-display text-base text-white break-all mb-3">{TEAM_EMAIL}</p>
             <button
               onClick={copyEmail}
-              className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-md bg-purple-900/40 border border-purple-700/50 hover:bg-purple-600 hover:border-purple-400 text-purple-300 hover:text-white transition-all"
+              className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-md bg-white/5 hover:bg-purple-600 hover:border-accent text-accent-bright hover:text-white transition-all"
             >
               {emailCopied ? (<><Check size={12} />COPIED</>) : (<><Copy size={12} />COPY EMAIL</>)}
             </button>
           </div>
 
-          <div className="lg:col-span-1 p-7 rounded-lg bg-gradient-to-br from-purple-950/40 to-black border border-purple-900/50">
+          <div className="lg:col-span-1 p-7 rounded-lg bg-ink-raised ring-1 ring-white/5">
             <div className="flex items-center gap-2 mb-4">
-              <MapPin size={16} className="text-purple-400" />
-              <span className="font-mono text-[10px] tracking-[0.2em] text-purple-400">BASED IN</span>
+              <MapPin size={16} className="text-accent-bright" />
+              <span className="font-mono text-[10px] tracking-[0.2em] text-accent-bright">BASED IN</span>
             </div>
             <p className="font-display text-base text-white">Dublin, California</p>
-            <p className="text-purple-100/60 text-sm mt-3 leading-relaxed">
+            <p className="text-on-ink-dim text-sm mt-3 leading-relaxed">
               East Bay area. We compete primarily across Northern California.
             </p>
           </div>
 
-          <div className="lg:col-span-1 p-7 rounded-lg bg-gradient-to-br from-purple-950/40 to-black border border-purple-900/50">
+          <div className="lg:col-span-1 p-7 rounded-lg bg-ink-raised ring-1 ring-white/5">
             <div className="flex items-center gap-2 mb-4">
-              <Sparkles size={16} className="text-purple-400" />
-              <span className="font-mono text-[10px] tracking-[0.2em] text-purple-400">TEAM INFO</span>
+              <Sparkles size={16} className="text-accent-bright" />
+              <span className="font-mono text-[10px] tracking-[0.2em] text-accent-bright">TEAM INFO</span>
             </div>
             <p className="font-display text-base text-white">FTC Team 16481</p>
-            <p className="text-purple-100/60 text-sm mt-3 leading-relaxed">
+            <p className="text-on-ink-dim text-sm mt-3 leading-relaxed">
               Community FTC team, founded 2019. Backed by RISE Foundation.
             </p>
           </div>
@@ -183,12 +181,12 @@ export default function ContactPage() {
             {contactReasons.map((r) => {
               const Icon = r.icon;
               return (
-                <div key={r.label} className="p-5 rounded-lg bg-purple-950/20 border border-purple-900/50 hover:border-purple-500/70 transition-colors">
-                  <div className="w-10 h-10 rounded-md bg-purple-900/40 border border-purple-700/50 flex items-center justify-center mb-3">
-                    <Icon size={18} className="text-purple-300" />
+                <div key={r.label} className="p-5 rounded-lg bg-ink-raised ring-1 ring-white/5 transition-colors">
+                  <div className="w-10 h-10 rounded-md bg-white/5 flex items-center justify-center mb-3">
+                    <Icon size={18} className="text-accent-bright" />
                   </div>
                   <p className="font-display text-base text-white mb-1">{r.label}</p>
-                  <p className="text-purple-100/60 text-xs leading-relaxed">{r.description}</p>
+                  <p className="text-on-ink-dim text-xs leading-relaxed">{r.description}</p>
                 </div>
               );
             })}
@@ -196,44 +194,43 @@ export default function ContactPage() {
         </div>
 
         <div id="contact" className="mb-32 scroll-mt-28">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="h-px w-12 bg-purple-500" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">Send Us a Message</span>
+          <div className="mb-8">
+            <span className="eyebrow text-accent-bright">Send Us a Message</span>
           </div>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-12">Drop us a line.</h2>
+          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-12">Drop us a line.</h2>
 
-          <form onSubmit={handleSubmit} className="relative rounded-xl overflow-hidden border border-purple-900/50 bg-gradient-to-br from-purple-950/30 to-black p-7 lg:p-10">
+          <form onSubmit={handleSubmit} className="relative rounded-xl overflow-hidden ring-1 ring-white/5 bg-ink-raised p-7 lg:p-10">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block font-mono text-[10px] tracking-[0.2em] text-purple-400 mb-2">YOUR NAME</label>
+                <label className="block font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-2">YOUR NAME</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Jane Doe"
-                  className="w-full px-4 py-3 rounded-md bg-black/60 border border-purple-900/50 focus:border-purple-500 outline-none text-white placeholder:text-purple-300/30 transition-colors"
+                  className="w-full px-4 py-3 rounded-md bg-black/60 ring-1 ring-white/5 focus:border-purple-500 outline-none text-white placeholder:text-accent-bright/30 transition-colors"
                 />
               </div>
               <div>
-                <label className="block font-mono text-[10px] tracking-[0.2em] text-purple-400 mb-2">YOUR EMAIL</label>
+                <label className="block font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-2">YOUR EMAIL</label>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-4 py-3 rounded-md bg-black/60 border border-purple-900/50 focus:border-purple-500 outline-none text-white placeholder:text-purple-300/30 transition-colors"
+                  className="w-full px-4 py-3 rounded-md bg-black/60 ring-1 ring-white/5 focus:border-purple-500 outline-none text-white placeholder:text-accent-bright/30 transition-colors"
                 />
               </div>
             </div>
 
             <div className="mb-4">
-              <label className="block font-mono text-[10px] tracking-[0.2em] text-purple-400 mb-2">REASON</label>
+              <label className="block font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-2">REASON</label>
               <select
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full px-4 py-3 rounded-md bg-black/60 border border-purple-900/50 focus:border-purple-500 outline-none text-white transition-colors"
+                className="w-full px-4 py-3 rounded-md bg-black/60 ring-1 ring-white/5 focus:border-purple-500 outline-none text-white transition-colors"
               >
                 <option>General inquiry</option>
                 <option>Sponsorship</option>
@@ -245,21 +242,21 @@ export default function ContactPage() {
             </div>
 
             <div className="mb-6">
-              <label className="block font-mono text-[10px] tracking-[0.2em] text-purple-400 mb-2">MESSAGE</label>
+              <label className="block font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-2">MESSAGE</label>
               <textarea
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell us a bit about why you're reaching out..."
                 rows={5}
-                className="w-full px-4 py-3 rounded-md bg-black/60 border border-purple-900/50 focus:border-purple-500 outline-none text-white placeholder:text-purple-300/30 transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-md bg-black/60 ring-1 ring-white/5 focus:border-purple-500 outline-none text-white placeholder:text-accent-bright/30 transition-colors resize-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-800 disabled:cursor-not-allowed text-white font-medium rounded-md transition-all hover:shadow-xl hover:shadow-purple-500/50"
+              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-accent hover:bg-accent-bright disabled:bg-purple-800 disabled:cursor-not-allowed text-white font-medium rounded-full transition-all"
             >
               {isSubmitting ? (
                 <>
@@ -294,27 +291,26 @@ export default function ContactPage() {
         </div>
 
         <div>
-          <div className="flex items-center gap-3 mb-4">
-            <div className="h-px w-12 bg-purple-500" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">FAQ</span>
+          <div className="mb-8">
+            <span className="eyebrow text-accent-bright">FAQ</span>
           </div>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-12">Frequently asked.</h2>
+          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-12">Frequently asked.</h2>
 
           <div className="space-y-3">
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
               return (
-                <div key={faq.q} className="rounded-lg border border-purple-900/50 bg-purple-950/20 overflow-hidden hover:border-purple-500/70 transition-colors">
+                <div key={faq.q} className="rounded-lg ring-1 ring-white/5 bg-ink-raised overflow-hidden transition-colors">
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : index)}
                     className="w-full flex items-center justify-between gap-4 p-5 lg:p-6 text-left"
                   >
                     <span className="font-display text-base lg:text-lg text-white">{faq.q}</span>
-                    <ChevronDown size={18} className={`text-purple-400 flex-shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown size={18} className={`text-accent-bright flex-shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                   </button>
                   {isOpen && (
                     <div className="px-5 lg:px-6 pb-5 lg:pb-6 -mt-1">
-                      <p className="text-purple-100/70 leading-relaxed">{faq.a}</p>
+                      <p className="text-on-ink-dim leading-relaxed">{faq.a}</p>
                     </div>
                   )}
                 </div>

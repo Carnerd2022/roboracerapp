@@ -9,7 +9,6 @@ import {
   Database,
   GitBranch,
   Target,
-  Gauge,
   Zap,
   Brain,
   Compass,
@@ -130,7 +129,6 @@ const futureWork = [
 export default function ProgrammingPage() {
   return (
     <div className="relative min-h-screen pt-32 pb-24">
-      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
         {/* Header */}
@@ -138,10 +136,9 @@ export default function ProgrammingPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex items-center gap-3 mb-4"
+          className="mb-8"
         >
-          <div className="h-px w-12 bg-purple-500" />
-          <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+          <span className="eyebrow text-accent-bright">
             Programming // The Brain
           </span>
         </motion.div>
@@ -153,19 +150,19 @@ export default function ProgrammingPage() {
           className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6"
         >
           The code that
-          <span className="block text-purple-400 glow-purple">drives it.</span>
+          <span className="block text-accent-bright">drives it.</span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg lg:text-xl text-purple-100/70 max-w-3xl leading-relaxed mb-20"
+          className="text-lg lg:text-xl text-on-ink-dim max-w-3xl leading-relaxed mb-20"
         >
           Hardware wins matches. Software wins championships. Our codebase fuses
           computer vision, real-time SLAM, sensor fusion, and a custom
           architecture built for{" "}
-          <span className="text-purple-300 font-medium">
+          <span className="text-accent-bright font-medium">
             consistency, redundancy, and ease-of-use
           </span>
           .
@@ -178,10 +175,9 @@ export default function ProgrammingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <div className="h-px w-12 bg-purple-500" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <span className="eyebrow text-accent-bright">
               Core Tenets
             </span>
           </motion.div>
@@ -191,7 +187,7 @@ export default function ProgrammingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-12"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-12"
           >
             How we write code.
           </motion.h2>
@@ -212,7 +208,7 @@ export default function ProgrammingPage() {
                 <h3 className="font-display text-xl text-white mb-3">
                   {tenet.name}
                 </h3>
-                <p className="text-purple-50/90 text-sm leading-relaxed">
+                <p className="text-on-ink text-sm leading-relaxed">
                   {tenet.description}
                 </p>
               </motion.div>
@@ -226,15 +222,13 @@ export default function ProgrammingPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7 }}
-          className="relative rounded-xl overflow-hidden border border-purple-900/50 mb-32"
+          className="relative rounded-xl overflow-hidden ring-1 ring-white/5 mb-32"
         >
-          <div className="absolute inset-0 carbon-fiber opacity-25" />
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-950/40 via-transparent to-black" />
 
           <div className="relative p-8 lg:p-12">
-            <div className="flex items-center gap-3 mb-4">
-              <Cpu size={18} className="text-purple-400" />
-              <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <div className="mb-8">
+              <Cpu size={18} className="text-accent-bright" />
+              <span className="eyebrow text-accent-bright">
                 System Architecture
               </span>
             </div>
@@ -266,15 +260,15 @@ export default function ProgrammingPage() {
               ].map((layer) => (
                 <div
                   key={layer.label}
-                  className="p-5 rounded-lg bg-black/50 backdrop-blur-sm border border-purple-900/50"
+                  className="p-5 rounded-lg bg-black/50 backdrop-blur-sm ring-1 ring-white/5"
                 >
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-purple-400 mb-2">
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-2">
                     {layer.label}
                   </p>
                   <p className="font-display text-lg text-white mb-2">
                     {layer.title}
                   </p>
-                  <p className="text-purple-100/60 text-sm leading-relaxed">
+                  <p className="text-on-ink-dim text-sm leading-relaxed">
                     {layer.detail}
                   </p>
                 </div>
@@ -290,10 +284,9 @@ export default function ProgrammingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <div className="h-px w-12 bg-purple-500" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <span className="eyebrow text-accent-bright">
               Software Innovations
             </span>
           </motion.div>
@@ -303,7 +296,7 @@ export default function ProgrammingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-4"
           >
             The stack that wins matches.
           </motion.h2>
@@ -313,7 +306,7 @@ export default function ProgrammingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg text-purple-100/60 max-w-2xl mb-12"
+            className="text-lg text-on-ink-dim max-w-2xl mb-12"
           >
             Nine systems working together. Each one solving a specific problem
             we hit on the field, each one built from scratch by team members.
@@ -329,28 +322,28 @@ export default function ProgrammingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.6, delay: 0.05 * index }}
-                  className="group relative p-7 rounded-lg bg-gradient-to-br from-purple-950/40 to-black border border-purple-900/50 hover:border-purple-500 transition-all overflow-hidden hover:shadow-2xl hover:shadow-purple-500/20"
+                  className="group relative p-7 rounded-lg bg-ink-raised ring-1 ring-white/5 transition-all overflow-hidden"
                 >
-                  <div className="absolute top-4 right-4 font-mono text-[10px] text-purple-500/60 tracking-wider">
+                  <div className="absolute top-4 right-4 font-mono text-[10px] text-on-ink-dim tracking-wider">
                     {String(index + 1).padStart(2, "0")} /{" "}
                     {String(innovations.length).padStart(2, "0")}
                   </div>
 
-                  <div className="relative w-12 h-12 rounded-md bg-purple-900/40 border border-purple-700/50 flex items-center justify-center mb-5 group-hover:bg-purple-600 group-hover:border-purple-400 transition-all">
+                  <div className="relative w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-5 group-hover:bg-accent group-hover:border-accent transition-all">
                     <Icon
                       size={20}
-                      className="text-purple-300 group-hover:text-white transition-colors"
+                      className="text-accent-bright group-hover:text-white transition-colors"
                     />
                   </div>
 
                   <h3 className="font-display text-xl font-bold text-white mb-1">
                     {inv.name}
                   </h3>
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-purple-400 mb-4">
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-4">
                     {inv.tagline}
                   </p>
 
-                  <p className="text-purple-100/70 leading-relaxed text-sm mb-5">
+                  <p className="text-on-ink-dim leading-relaxed text-sm mb-5">
                     {inv.description}
                   </p>
 
@@ -358,14 +351,12 @@ export default function ProgrammingPage() {
                     {inv.highlights.map((h) => (
                       <span
                         key={h}
-                        className="text-[10px] font-mono px-2 py-1 rounded-full bg-purple-900/30 border border-purple-700/50 text-purple-300"
+                        className="text-[10px] font-mono px-2 py-1 rounded-full bg-white/5 text-accent-bright"
                       >
                         {h}
                       </span>
                     ))}
                   </div>
-
-                  <div className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full bg-gradient-to-r from-purple-500 to-purple-700 transition-all duration-700" />
                 </motion.div>
               );
             })}
@@ -378,11 +369,11 @@ export default function ProgrammingPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7 }}
-          className="relative rounded-xl overflow-hidden border border-purple-900/50 mb-32 p-8 lg:p-12 bg-gradient-to-br from-purple-950/30 to-black"
+          className="relative rounded-xl overflow-hidden ring-1 ring-white/5 mb-32 p-8 lg:p-12 bg-ink-raised"
         >
-          <div className="flex items-center gap-3 mb-4">
-            <GitBranch size={18} className="text-purple-400" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+          <div className="mb-8">
+            <GitBranch size={18} className="text-accent-bright" />
+            <span className="eyebrow text-accent-bright">
               Development Pipeline
             </span>
           </div>
@@ -391,13 +382,13 @@ export default function ProgrammingPage() {
             Five coders. One main branch.
           </h3>
 
-          <p className="text-purple-100/70 max-w-3xl leading-relaxed mb-8">
+          <p className="text-on-ink-dim max-w-3xl leading-relaxed mb-8">
             With five people on our software team, multiple coders can&apos;t
             edit the robot at once. We follow an agile pipeline where the
             captain delegates subtasks to individual coders or pairs. Each one
             works on their own branch of the repository, builds the feature in
             isolation, writes tests for the subsystem, and merges into{" "}
-            <span className="text-purple-300 font-mono">main</span> only once
+            <span className="text-accent-bright font-mono">main</span> only once
             it&apos;s validated.
           </p>
 
@@ -407,16 +398,16 @@ export default function ProgrammingPage() {
               captain
             </span>
             <span className="text-purple-500">→</span>
-            <span className="px-3 py-1.5 rounded-md bg-purple-900/40 border border-purple-700/50 text-purple-300">
+            <span className="px-3 py-1.5 rounded-md bg-white/5 text-accent-bright">
               branch/drivetrain
             </span>
-            <span className="px-3 py-1.5 rounded-md bg-purple-900/40 border border-purple-700/50 text-purple-300">
+            <span className="px-3 py-1.5 rounded-md bg-white/5 text-accent-bright">
               branch/intake
             </span>
-            <span className="px-3 py-1.5 rounded-md bg-purple-900/40 border border-purple-700/50 text-purple-300">
+            <span className="px-3 py-1.5 rounded-md bg-white/5 text-accent-bright">
               branch/deposit
             </span>
-            <span className="px-3 py-1.5 rounded-md bg-purple-900/40 border border-purple-700/50 text-purple-300">
+            <span className="px-3 py-1.5 rounded-md bg-white/5 text-accent-bright">
               branch/slides
             </span>
             <span className="text-purple-500">→</span>
@@ -433,10 +424,9 @@ export default function ProgrammingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <div className="h-px w-12 bg-purple-500" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <span className="eyebrow text-accent-bright">
               Future Improvements
             </span>
           </motion.div>
@@ -446,7 +436,7 @@ export default function ProgrammingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-12"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-12"
           >
             What&apos;s next on the line.
           </motion.h2>
@@ -459,19 +449,19 @@ export default function ProgrammingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: 0.1 * index }}
-                className="relative p-7 rounded-lg border border-purple-900/50 bg-gradient-to-br from-purple-950/20 to-black overflow-hidden"
+                className="relative p-7 rounded-lg ring-1 ring-white/5 bg-ink-raised overflow-hidden"
               >
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-purple-500 to-transparent" />
                 <div className="flex items-center gap-2 mb-4">
-                  <Brain size={16} className="text-purple-400" />
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-purple-400">
+                  <Brain size={16} className="text-accent-bright" />
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-accent-bright">
                     RESEARCH / NEXT SEASON
                   </span>
                 </div>
                 <h3 className="font-display text-xl text-white mb-3">
                   {item.title}
                 </h3>
-                <p className="text-purple-100/70 text-sm leading-relaxed">
+                <p className="text-on-ink-dim text-sm leading-relaxed">
                   {item.description}
                 </p>
               </motion.div>

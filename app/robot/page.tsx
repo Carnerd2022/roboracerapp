@@ -123,17 +123,15 @@ export default function RobotPage() {
 
   return (
     <div className="relative min-h-screen pt-32 pb-24">
-      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex items-center gap-3 mb-4"
+          className="mb-8"
         >
-          <div className="h-px w-12 bg-purple-500" />
-          <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+          <span className="eyebrow text-accent-bright">
             The Build // {robotSpecs.season}
           </span>
         </motion.div>
@@ -145,19 +143,19 @@ export default function RobotPage() {
           className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6"
         >
           Engineered to
-          <span className="block text-purple-400 glow-purple">compete.</span>
+          <span className="block text-accent-bright">compete.</span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg lg:text-xl text-purple-100/70 max-w-3xl leading-relaxed mb-20"
+          className="text-lg lg:text-xl text-on-ink-dim max-w-3xl leading-relaxed mb-20"
         >
           Every season we design and build a robot from the ground up &mdash;
           tuned for the season&apos;s challenge, refined through iteration, and
           built to win matches. Here&apos;s a look under the hood of our{" "}
-          <span className="text-purple-300 font-medium">DECODE</span> machine.
+          <span className="text-accent-bright font-medium">DECODE</span> machine.
         </motion.p>
 
         {/* Big CAD render area — uses /robot-render.png if available */}
@@ -166,7 +164,7 @@ export default function RobotPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7 }}
-          className="relative aspect-[16/10] lg:aspect-[16/8] rounded-xl overflow-hidden border border-purple-900/50 mb-20 bg-black"
+          className="relative aspect-[16/10] lg:aspect-[16/8] rounded-xl overflow-hidden ring-1 ring-white/5 mb-20 bg-black"
         >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.18),transparent_70%)]" />
 
@@ -177,11 +175,6 @@ export default function RobotPage() {
             className="object-contain p-4 relative z-10"
             priority
           />
-
-          <div className="absolute top-6 left-6 w-8 h-8 border-l-2 border-t-2 border-purple-400 z-20" />
-          <div className="absolute top-6 right-6 w-8 h-8 border-r-2 border-t-2 border-purple-400 z-20" />
-          <div className="absolute bottom-6 left-6 w-8 h-8 border-l-2 border-b-2 border-purple-400 z-20" />
-          <div className="absolute bottom-6 right-6 w-8 h-8 border-r-2 border-b-2 border-purple-400 z-20" />
 
           <div className="absolute top-6 right-1/2 translate-x-1/2 z-20 flex items-center gap-2 bg-black/70 backdrop-blur-sm px-4 py-2 rounded-full border border-green-500/50">
             <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
@@ -211,10 +204,9 @@ export default function RobotPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <div className="h-px w-12 bg-purple-500" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <span className="eyebrow text-accent-bright">
               Design Goals
             </span>
           </motion.div>
@@ -224,7 +216,7 @@ export default function RobotPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-12"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-12"
           >
             What we built it for.
           </motion.h2>
@@ -237,10 +229,9 @@ export default function RobotPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: 0.1 * index }}
-                className="relative p-5 rounded-lg bg-purple-950/20 border border-purple-900/50 hover:border-purple-500/70 transition-colors overflow-hidden"
+                className="relative p-5 rounded-lg bg-ink-raised ring-1 ring-white/5 transition-colors overflow-hidden"
               >
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-purple-600" />
-                <div className="font-mono text-[10px] text-purple-500/70 mb-3">
+                <div className="font-mono text-[10px] text-on-ink-dim mb-3">
                   0{index + 1}
                 </div>
                 <p className="font-display text-base text-white leading-tight">{goal}</p>
@@ -256,10 +247,9 @@ export default function RobotPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <div className="h-px w-12 bg-purple-500" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <span className="eyebrow text-accent-bright">
               Subsystems
             </span>
           </motion.div>
@@ -269,7 +259,7 @@ export default function RobotPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-4"
           >
             Under the hood.
           </motion.h2>
@@ -279,7 +269,7 @@ export default function RobotPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg text-purple-100/60 max-w-2xl mb-12"
+            className="text-lg text-on-ink-dim max-w-2xl mb-12"
           >
             Five custom-engineered subsystems working in unison. Each one
             designed, prototyped, and tuned for this season&apos;s challenge.
@@ -295,24 +285,24 @@ export default function RobotPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.6, delay: 0.1 * index }}
-                  className="group relative p-7 rounded-lg bg-gradient-to-br from-purple-950/40 to-black border border-purple-900/50 hover:border-purple-500 transition-all overflow-hidden hover:shadow-2xl hover:shadow-purple-500/20"
+                  className="group relative p-7 rounded-lg bg-ink-raised ring-1 ring-white/5 transition-all overflow-hidden"
                 >
-                  <div className="absolute top-4 right-4 font-mono text-[10px] text-purple-500/60 tracking-wider">
+                  <div className="absolute top-4 right-4 font-mono text-[10px] text-on-ink-dim tracking-wider">
                     0{index + 1} / 0{subsystems.length}
                   </div>
 
-                  <div className="relative w-12 h-12 rounded-md bg-purple-900/40 border border-purple-700/50 flex items-center justify-center mb-5 group-hover:bg-purple-600 group-hover:border-purple-400 transition-all">
-                    <Icon size={20} className="text-purple-300 group-hover:text-white transition-colors" />
+                  <div className="relative w-12 h-12 rounded-md bg-white/5 flex items-center justify-center mb-5 group-hover:bg-accent group-hover:border-accent transition-all">
+                    <Icon size={20} className="text-accent-bright group-hover:text-white transition-colors" />
                   </div>
 
                   <h3 className="font-display text-2xl font-bold text-white tracking-wider mb-1">
                     {sys.name}
                   </h3>
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-purple-400 mb-4">
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-4">
                     {sys.tagline}
                   </p>
 
-                  <p className="text-purple-100/70 leading-relaxed text-sm mb-5">
+                  <p className="text-on-ink-dim leading-relaxed text-sm mb-5">
                     {sys.description}
                   </p>
 
@@ -320,14 +310,12 @@ export default function RobotPage() {
                     {sys.highlights.map((h) => (
                       <span
                         key={h}
-                        className="text-[10px] font-mono px-2 py-1 rounded-full bg-purple-900/30 border border-purple-700/50 text-purple-300"
+                        className="text-[10px] font-mono px-2 py-1 rounded-full bg-white/5 text-accent-bright"
                       >
                         {h}
                       </span>
                     ))}
                   </div>
-
-                  <div className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full bg-gradient-to-r from-purple-500 to-purple-700 transition-all duration-700" />
                 </motion.div>
               );
             })}
@@ -341,10 +329,10 @@ export default function RobotPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-4"
+            className="mb-8"
           >
-            <Archive size={16} className="text-purple-400" />
-            <span className="font-mono text-[11px] tracking-[0.3em] text-purple-400 uppercase">
+            <Archive size={16} className="text-accent-bright" />
+            <span className="eyebrow text-accent-bright">
               Robot Garage
             </span>
           </motion.div>
@@ -354,7 +342,7 @@ export default function RobotPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-4"
           >
             Every machine we&apos;ve built.
           </motion.h2>
@@ -364,7 +352,7 @@ export default function RobotPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg text-purple-100/60 max-w-2xl mb-12"
+            className="text-lg text-on-ink-dim max-w-2xl mb-12"
           >
             Four seasons, four robots &mdash; and a fifth on the bench right
             now. Click any one to see how it was built.
@@ -415,7 +403,7 @@ export default function RobotPage() {
                   </div>
                 </div>
 
-                <p className="text-purple-100/70 leading-relaxed mb-5 max-w-3xl">
+                <p className="text-on-ink-dim leading-relaxed mb-5 max-w-3xl">
                   FIRST kicked off{" "}
                   <span className="text-amber-200 font-medium">BIOBUZZ</span>{" "}
                   on September 12 &mdash; a biodiversity-inspired challenge
@@ -444,18 +432,18 @@ export default function RobotPage() {
               return (
                 <div
                   key={robot.season}
-                  className="rounded-lg border border-purple-900/50 bg-gradient-to-br from-purple-950/30 to-black overflow-hidden hover:border-purple-500/70 transition-colors"
+                  className="rounded-lg ring-1 ring-white/5 bg-ink-raised overflow-hidden transition-colors"
                 >
                   <button
                     onClick={() => setOpenSeason(isOpen ? null : index)}
                     className="w-full flex items-center justify-between gap-4 p-5 lg:p-6 text-left"
                   >
                     <div className="flex items-center gap-4">
-                      <div className="font-mono text-[10px] text-purple-500/60 tracking-wider">
+                      <div className="font-mono text-[10px] text-on-ink-dim tracking-wider">
                         0{index + 1}
                       </div>
                       <div>
-                        <p className="font-mono text-[10px] tracking-[0.2em] text-purple-400 mb-1">
+                        <p className="font-mono text-[10px] tracking-[0.2em] text-accent-bright mb-1">
                           {robot.year} &middot; {robot.status.toUpperCase()}
                         </p>
                         <h3 className="font-display text-xl lg:text-2xl text-white">
@@ -465,7 +453,7 @@ export default function RobotPage() {
                     </div>
                     <ChevronDown
                       size={20}
-                      className={`text-purple-400 flex-shrink-0 transition-transform ${
+                      className={`text-accent-bright flex-shrink-0 transition-transform ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -481,7 +469,7 @@ export default function RobotPage() {
                         className="overflow-hidden"
                       >
                         <div className="px-5 lg:px-6 pb-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                          <div className="relative aspect-square rounded-lg overflow-hidden border border-purple-900/50 bg-black">
+                          <div className="relative aspect-square rounded-lg overflow-hidden ring-1 ring-white/5 bg-black">
                             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.18),transparent_70%)]" />
                             <Image
                               src={robot.image}
@@ -491,14 +479,14 @@ export default function RobotPage() {
                             />
                           </div>
                           <div>
-                            <p className="text-purple-100/70 leading-relaxed mb-5">
+                            <p className="text-on-ink-dim leading-relaxed mb-5">
                               {robot.summary}
                             </p>
                             <div className="flex flex-wrap gap-1.5">
                               {robot.highlights.map((h) => (
                                 <span
                                   key={h}
-                                  className="text-[10px] font-mono px-2 py-1 rounded-full bg-purple-900/30 border border-purple-700/50 text-purple-300"
+                                  className="text-[10px] font-mono px-2 py-1 rounded-full bg-white/5 text-accent-bright"
                                 >
                                   {h}
                                 </span>
@@ -521,25 +509,24 @@ export default function RobotPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="relative p-8 lg:p-12 rounded-xl border border-purple-900/50 bg-gradient-to-br from-purple-950/40 to-black overflow-hidden"
+          className="relative p-8 lg:p-12 rounded-xl ring-1 ring-white/5 bg-ink-raised overflow-hidden"
         >
-          <div className="absolute inset-0 carbon-fiber opacity-15" />
           <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.3em] text-purple-400 mb-2">
+              <p className="eyebrow text-accent-bright mb-3">
                 NEXT // CODE
               </p>
               <h3 className="font-display text-2xl sm:text-3xl text-white mb-2">
                 See how we made it move.
               </h3>
-              <p className="text-purple-100/60">
+              <p className="text-on-ink-dim">
                 Autonomous paths, sensor fusion, computer vision &mdash; the
                 full software story.
               </p>
             </div>
             <Link
               href="/programming"
-              className="group inline-flex items-center gap-2 px-7 py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-medium rounded-md transition-all hover:shadow-xl hover:shadow-purple-500/50 whitespace-nowrap"
+              className="group inline-flex items-center gap-2 px-7 py-3.5 bg-accent hover:bg-accent-bright text-white font-medium rounded-full transition-all whitespace-nowrap"
             >
               Programming page
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -561,10 +548,10 @@ function SpecCard({
   value: string;
 }) {
   return (
-    <div className="p-4 rounded-md bg-purple-950/20 border border-purple-900/50 hover:border-purple-500/70 transition-colors">
+    <div className="p-4 rounded-md bg-ink-raised ring-1 ring-white/5 transition-colors">
       <div className="flex items-center gap-2 mb-2">
-        <Icon size={14} className="text-purple-400" />
-        <span className="font-mono text-[10px] tracking-[0.2em] text-purple-400">{label}</span>
+        <Icon size={14} className="text-accent-bright" />
+        <span className="font-mono text-[10px] tracking-[0.2em] text-accent-bright">{label}</span>
       </div>
       <p className="font-display text-base text-white">{value}</p>
     </div>
