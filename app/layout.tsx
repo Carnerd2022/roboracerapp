@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Chakra_Petch } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { RouteTransition } from "@/components/route-transition";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { siteConfig } from "@/lib/site-config";
 
@@ -117,11 +118,12 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} ${chakraPetch.variable} dark`}
     >
-      <body className="min-h-screen bg-black text-white antialiased" suppressHydrationWarning>
+      <body className="min-h-screen bg-ink text-on-ink antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <RouteTransition />
         <Navbar />
         <main>{children}</main>
         <Footer />

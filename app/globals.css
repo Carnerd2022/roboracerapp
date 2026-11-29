@@ -234,3 +234,25 @@ body {
     -webkit-text-stroke-width: 4px;
   }
 }
+
+/* Route transition: a veil that clears while a car crosses it. Driven by CSS
+   rather than JS so the compositor owns it — a rAF-throttled tab can't leave
+   the veil stuck over the page. */
+@keyframes route-veil {
+  0%, 52% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes route-car {
+  /* Y offset lives here too: this transform replaces Tailwind's centring one. */
+  0% { transform: translate(-55vw, -50%); }
+  100% { transform: translate(130vw, -50%); }
+}
+.route-veil {
+  animation: route-veil 620ms ease-out forwards;
+}
+.route-car {
+  animation: route-car 600ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-veil, .route-car { animation: none; opacity: 0; visibility: hidden; }
+}
