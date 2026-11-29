@@ -1,8 +1,7 @@
 import { Hero } from "@/components/hero";
 import { MarqueeBand } from "@/components/marquee-band";
 import { ServicesBanner } from "@/components/services-banner";
-import { RobotHighlight } from "@/components/robot-highlight";
-import { BuildDeck } from "@/components/build-deck";
+import { BuildTunnel } from "@/components/build-tunnel";
 import { WhatIsFTC } from "@/components/what-is-ftc";
 import { StatsDashboard } from "@/components/stats-dashboard";
 import { SponsorsCarousel } from "@/components/sponsors-carousel";
@@ -30,8 +29,7 @@ export default function Home() {
     <>
       <Hero />
       <MarqueeBand items={IDENTITY} baseVelocity={1.5} />
-      <RobotHighlight />
-      <BuildDeck />
+      <BuildTunnel />
       <MarqueeBand items={HONOURS} baseVelocity={-1.2} />
       <WhatIsFTC />
       <StatsDashboard />
