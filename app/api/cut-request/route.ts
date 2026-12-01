@@ -9,16 +9,38 @@ import {
 } from "@/lib/cut-pricing";
 
 /**
- * Receives a fabrication request from /services and posts it into the team's
- * Discord channel via an incoming webhook, with the CAD file attached when it
- * is small enough to fit through a serverless function.
+ * Receives a fabrication request from /services and delivers it to wherever
+ * the team is actually watching:
  *
- * Set DISCORD_WEBHOOK_URL in the Vercel project (and .env.local for `next dev`).
- * It must never be a NEXT_PUBLIC_ variable — that would ship it to the browser
- * and let anyone post into the channel.
+ *   FORMSPREE_ENDPOINT   emails the request and keeps it, with the attached
+ *                        file, in the Formspree submission archive.
+ *   DISCORD_WEBHOOK_URL  posts it into the build channel right away, with the
+ *                        file attached when it fits through the function.
+ *
+ * Set either, or both, in the Vercel project (and .env.local for `next dev`).
+ * With neither set the form tells people so rather than silently binning what
+ * they typed. A request counts as delivered if at least one destination took
+ * it, so a Formspree outage can't lose a job that already landed in Discord.
+ *
+ * Neither may ever be a NEXT_PUBLIC_ variable — that would ship the URL to the
+ * browser and let anyone post straight into the channel or the inbox.
  */
 
 const BRAND_PURPLE = 0x7010f0;
+
+/** Guard against a misconfigured env var pointing the POST somewhere else. */
+function isFormspreeEndpoint(url: string): boolean {
+  try {
+    const { protocol, hostname, pathname } = new URL(url);
+    return (
+      protocol === "https:" &&
+      hostname === "formspree.io" &&
+      /^\/f\/[A-Za-z0-9_-]+$/.test(pathname)
+    );
+  } catch {
+    return false;
+  }
+}
 
 /** Guard against a misconfigured env var pointing the POST somewhere else. */
 function isDiscordWebhook(url: string): boolean {
@@ -75,11 +97,22 @@ function fail(message: string, status: number) {
 }
 
 export async function POST(request: NextRequest) {
-  const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
-  if (!webhookUrl || !isDiscordWebhook(webhookUrl)) {
-    console.error(
-      "DISCORD_WEBHOOK_URL is missing or is not a discord.com webhook URL"
-    );
+  const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT?.trim();
+  const webhookUrl = process.env.DISCORD_WEBHOOK_URL?.trim();
+
+  const useFormspree = Boolean(
+    formspreeEndpoint && isFormspreeEndpoint(formspreeEndpoint)
+  );
+  const useDiscord = Boolean(webhookUrl && isDiscordWebhook(webhookUrl));
+
+  if (formspreeEndpoint && !useFormspree) {
+    console.error("FORMSPREE_ENDPOINT is not a https://formspree.io/f/... URL");
+  }
+  if (webhookUrl && !useDiscord) {
+    console.error("DISCORD_WEBHOOK_URL is not a discord.com webhook URL");
+  }
+  if (!useFormspree && !useDiscord) {
+    console.error("No delivery destination configured for /api/cut-request");
     return fail(
       "The request desk isn't configured yet. Please email us instead.",
       503
@@ -221,25 +254,105 @@ export async function POST(request: NextRequest) {
     allowed_mentions: { parse: [] as string[] },
   };
 
-  const body = new FormData();
-  body.append("payload_json", JSON.stringify(payload));
-  if (file && filename) {
-    body.append("files[0]", file, filename);
+  const jobLine = `${material.name} · ${thickness.label} · ${num(form, "widthIn")}" × ${num(form, "heightIn")}" × ${num(form, "quantity")} pc`;
+
+  // Fire both destinations at once; one being down must not hold up the other.
+  const [formspreeOk, discordOk] = await Promise.all([
+    useFormspree
+      ? sendToFormspree(formspreeEndpoint!, {
+          _subject: `Cut request — ${teamName}${teamNumber ? ` (${teamNumber})` : ""}`,
+          "Team name": teamName,
+          "Team number": teamNumber,
+          Discord: discord,
+          Phone: phone,
+          Job: jobLine,
+          Stock: requesterSuppliesMaterial
+            ? "Requester supplies the stock"
+            : "We supply the stock",
+          Area: `${quote.areaSqIn} sq in`,
+          Estimate: `Labor ${formatUsd(quote.laborUsd)} + material ${formatUsd(quote.materialUsd)} = ${formatUsd(quote.totalUsd)}`,
+          "Drive link": driveLink ?? "",
+          Notes: notes,
+        }, file, filename)
+      : Promise.resolve(false),
+    useDiscord
+      ? sendToDiscord(webhookUrl!, payload, file, filename)
+      : Promise.resolve(false),
+  ]);
+
+  if (!formspreeOk && !discordOk) {
+    return fail("We couldn't send that just now. Please try again shortly.", 502);
   }
 
-  let discordResponse: Response;
-  try {
-    discordResponse = await fetch(webhookUrl, { method: "POST", body });
-  } catch (error) {
-    console.error("Discord webhook request failed", error);
-    return fail("We couldn't reach Discord. Please try again shortly.", 502);
+  // One of the two took it, so the job is not lost. Log the other for us.
+  if (useFormspree && !formspreeOk) {
+    console.error("Formspree did not accept the submission");
   }
-
-  if (!discordResponse.ok) {
-    // Log the status only — the body can echo back the webhook URL.
-    console.error("Discord webhook rejected the post", discordResponse.status);
-    return fail("We couldn't reach Discord. Please try again shortly.", 502);
+  if (useDiscord && !discordOk) {
+    console.error("Discord did not accept the submission");
   }
 
   return Response.json({ ok: true });
+}
+
+/**
+ * Formspree takes an ordinary multipart form post. The Accept header is what
+ * makes it answer with JSON instead of a redirect to its thank-you page.
+ *
+ * Note that file uploads are a paid Formspree feature — on the free plan the
+ * fields still arrive and the file is dropped, which is why the Drive-link
+ * field exists either way.
+ */
+async function sendToFormspree(
+  endpoint: string,
+  fields: Record<string, string>,
+  file: File | null,
+  filename: string | null
+): Promise<boolean> {
+  const body = new FormData();
+  for (const [key, value] of Object.entries(fields)) {
+    if (value) body.append(key, value);
+  }
+  if (file && filename) body.append("file", file, filename);
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body,
+    });
+    if (!response.ok) {
+      // Status only — the body can echo the endpoint back.
+      console.error("Formspree rejected the post", response.status);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error("Formspree request failed", error);
+    return false;
+  }
+}
+
+async function sendToDiscord(
+  webhookUrl: string,
+  payload: unknown,
+  file: File | null,
+  filename: string | null
+): Promise<boolean> {
+  const body = new FormData();
+  body.append("payload_json", JSON.stringify(payload));
+  if (file && filename) body.append("files[0]", file, filename);
+
+  try {
+    const response = await fetch(webhookUrl, { method: "POST", body });
+    if (!response.ok) {
+      // Status only — the body can echo back the webhook URL.
+      console.error("Discord webhook rejected the post", response.status);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error("Discord webhook request failed", error);
+    return false;
+  }
 }

@@ -403,7 +403,7 @@ export default function ServicesPage() {
                     type="text"
                     required
                     maxLength={80}
-                    placeholder="The Janitors"
+                    placeholder="Ducks"
                     className={inputClass}
                   />
                 </Field>
@@ -413,7 +413,7 @@ export default function ServicesPage() {
                     name="teamNumber"
                     type="text"
                     maxLength={20}
-                    placeholder="36721"
+                    placeholder="30473"
                     className={inputClass}
                   />
                 </Field>

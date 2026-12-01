@@ -16,16 +16,40 @@ import {
   ArrowRight,
   ChevronDown,
   Archive,
-  Sprout,
 } from "lucide-react";
 
 const robotSpecs = {
-  name: "OUR ROBOT",
-  season: "DECODE 2025-2026",
-  dimensions: '18" × 18" × 18"',
+  name: "LUNALA",
+  season: "BIOBUZZ 2026-2027",
+  dimensions: '15.3" × 23.6" footprint',
   drivetrain: "Mecanum 4WD",
   language: "Java / FTC SDK",
 };
+
+/**
+ * Lunala, from our own build notes. Deliberately short: these are the things
+ * we can actually state about this robot today. The full subsystem breakdown
+ * goes in below, in the DECODE section's shape, once Lunala is finalised.
+ */
+const lunalaBuild = [
+  {
+    label: "Turret-mounted shooter",
+    detail: "Belt driven, and aimed independently of where the chassis is pointing.",
+  },
+  {
+    label: "Laser-cut and machined frame",
+    detail: "Cut in our own shop, straight from the Onshape CAD.",
+  },
+  {
+    label: '15.3" × 23.6" footprint',
+    detail: "Sized to get through traffic without giving up reach at the goal.",
+  },
+  {
+    label: "Built around Pollen",
+    detail:
+      "BIOBUZZ's three-inch scoring balls, which behave a lot like last season's Artifacts.",
+  },
+];
 
 const subsystems = [
   {
@@ -185,8 +209,9 @@ export default function RobotPage() {
         >
           Every season we design and build a robot from the ground up &mdash;
           tuned for the season&apos;s challenge, refined through iteration, and
-          built to win matches. Here&apos;s a look under the hood of our{" "}
-          <span className="text-accent-bright font-medium">DECODE</span> machine.
+          built to win matches. Here&apos;s a look at{" "}
+          <span className="text-accent-bright font-medium">Lunala</span>, the
+          machine we&apos;re taking into BIOBUZZ.
         </motion.p>
 
         {/* Big CAD render area — uses /robot-render.png if available */}
@@ -200,8 +225,8 @@ export default function RobotPage() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.18),transparent_70%)]" />
 
           <Image
-            src="/decode.png"
-            alt="DECODE robot"
+            src="/lunala-solid-v2.png"
+            alt="Lunala, our BIOBUZZ 2026-27 robot"
             fill
             className="object-contain p-4 relative z-10"
             priority
@@ -227,6 +252,66 @@ export default function RobotPage() {
           <SpecCard icon={Zap} label="DRIVETRAIN" value={robotSpecs.drivetrain} />
           <SpecCard icon={Cpu} label="STACK" value={robotSpecs.language} />
         </motion.div>
+
+        {/* What we can say about Lunala today */}
+        <div className="mb-32">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.5 }}
+            className="mb-8"
+          >
+            <span className="eyebrow text-accent-bright">
+              Lunala // In build
+            </span>
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-4"
+          >
+            This season&apos;s machine.
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-lg text-on-ink-dim max-w-2xl mb-12"
+          >
+            Lunala is still getting bolts put in it. Here&apos;s what&apos;s
+            settled so far &mdash; the full subsystem teardown lands here the
+            moment the design is locked.
+          </motion.p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {lunalaBuild.map((item, index) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: 0.08 * index }}
+                className="relative p-5 rounded-lg bg-ink-raised ring-1 ring-white/5 overflow-hidden"
+              >
+                <div className="font-mono text-[10px] text-on-ink-dim mb-3">
+                  0{index + 1}
+                </div>
+                <p className="font-display text-lg text-white leading-tight mb-2">
+                  {item.label}
+                </p>
+                <p className="text-sm text-on-ink-dim leading-relaxed">
+                  {item.detail}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
 
         {/* Design goals */}
         <div className="mb-32">
@@ -281,7 +366,7 @@ export default function RobotPage() {
             className="mb-8"
           >
             <span className="eyebrow text-accent-bright">
-              Subsystems
+              Subsystems // DECODE 2025-26
             </span>
           </motion.div>
 
@@ -292,7 +377,7 @@ export default function RobotPage() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-4"
           >
-            Under the hood.
+            Last season, under the hood.
           </motion.h2>
 
           <motion.p
@@ -302,8 +387,9 @@ export default function RobotPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-lg text-on-ink-dim max-w-2xl mb-12"
           >
-            Five custom-engineered subsystems working in unison. Each one
-            designed, prototyped, and tuned for this season&apos;s challenge.
+            Five custom-engineered subsystems working in unison on our DECODE
+            robot &mdash; each one designed, prototyped and tuned in-house.
+            This is the standard Lunala is being built to.
           </motion.p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -385,79 +471,11 @@ export default function RobotPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-lg text-on-ink-dim max-w-2xl mb-12"
           >
-            Four seasons, four robots &mdash; and a fifth on the bench right
-            now. Click any one to see how it was built.
+            Five seasons, five robots &mdash; the newest still on the bench.
+            Click any one to see how it was built.
           </motion.p>
 
           <div className="space-y-3">
-            {/* BIOBUZZ 2026-2027 — the season in progress. Kept out of the
-                pastRobots array on purpose: that renderer needs a robot.image
-                for next/image fill, and there's no render to show yet. */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5 }}
-              className="relative rounded-lg border border-amber-500/40 bg-gradient-to-br from-amber-950/30 via-black to-lime-950/20 overflow-hidden"
-            >
-              {/* Honeycomb — nods to the biodiversity theme */}
-              <div
-                className="absolute inset-0 opacity-[0.15] pointer-events-none"
-                style={{
-                  backgroundImage:
-                    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill='none' stroke='%23fbbf24' stroke-width='1'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5z'/%3E%3Cpath d='M13.99 -15.75l13 7.5v15l-13 7.5L1 6.75v-15l12.99-7.5z'/%3E%3Cpath d='M13.99 34.25l13 7.5v15l-13 7.5L1 56.75v-15l12.99-7.5z'/%3E%3C/g%3E%3C/svg%3E\")",
-                }}
-              />
-              <div className="absolute -top-24 -right-12 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
-
-              <div className="relative p-5 lg:p-6">
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-md bg-amber-500/15 border border-amber-500/40 flex items-center justify-center flex-shrink-0">
-                      <Sprout size={18} className="text-amber-400" />
-                    </div>
-                    <div>
-                      <p className="font-mono text-[10px] tracking-[0.2em] text-amber-400/90 mb-1">
-                        2026-2027 &middot; IN DEVELOPMENT
-                      </p>
-                      <h3 className="font-display text-xl lg:text-2xl text-white">
-                        BIOBUZZ
-                      </h3>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 border border-lime-500/40 flex-shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse" />
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-lime-300">
-                      NEW SEASON
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-on-ink-dim leading-relaxed mb-5 max-w-3xl">
-                  FIRST kicked off{" "}
-                  <span className="text-amber-200 font-medium">BIOBUZZ</span>{" "}
-                  on September 12 &mdash; a biodiversity-inspired challenge
-                  built around{" "}
-                  <span className="text-amber-200 font-medium">Pollen</span>,
-                  three-inch scoring balls that behave a lot like last
-                  season&apos;s Artifacts. We&apos;re deep in CAD and
-                  prototyping. The robot lands here the moment it&apos;s built.
-                </p>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {["Presented by RTX", "Pollen scoring", "In CAD"].map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] font-mono px-2 py-1 rounded-full bg-amber-900/25 border border-amber-700/50 text-amber-200/90"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
             {pastRobots.map((robot, index) => {
               const isOpen = openSeason === index;
               return (

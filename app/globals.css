@@ -270,3 +270,50 @@ body {
     linear-gradient(180deg, #1b1826 0%, #15131e 60%, #110f19 100%);
   background-size: 11px 13px, 17px 19px, 29px 23px, 100% 100%;
 }
+
+/* The opening curtain is in the server-rendered HTML so the page never shows
+   through behind it. Once it has played this session, a flag set before first
+   paint takes it out before anything is drawn. See app/layout.tsx. */
+html[data-intro-seen="1"] .intro-curtain {
+  display: none;
+}
+
+/* Curtain in and out. CSS keyframes, not framer-motion: these run on the
+   compositor, so a throttled rAF cannot leave the opener stranded half-faded
+   over the page. The unmount is on a timer regardless. */
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-curtain-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-lift {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(1.07);
+  }
+}
+
+.intro-curtain__inner {
+  animation: intro-rise 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-curtain.is-leaving {
+  pointer-events: none;
+  animation: intro-curtain-out 700ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.intro-curtain.is-leaving .intro-curtain__inner {
+  animation: intro-lift 700ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}

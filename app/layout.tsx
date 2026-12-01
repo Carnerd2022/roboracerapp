@@ -117,7 +117,23 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} ${chakraPetch.variable} dark`}
+      // The pre-paint script below writes data-intro-seen here, which the
+      // server HTML cannot know about. Without this React flags it as a
+      // hydration mismatch on every page load.
+      suppressHydrationWarning
     >
+      <head>
+        {/* Runs before first paint. The intro curtain is server-rendered so
+            there is no flash of the page behind it on a first visit; on every
+            visit after that this flag hides it via CSS before anything is
+            drawn, so there is no flash of the curtain either. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('rr-intro-seen')==='1')document.documentElement.dataset.introSeen='1'}catch(e){}",
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-ink text-on-ink antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"

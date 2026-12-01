@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero";
+import { IntroCurtain } from "@/components/intro-curtain";
 import { MarqueeBand } from "@/components/marquee-band";
 import { ServicesBanner } from "@/components/services-banner";
 import { BuildTunnel } from "@/components/build-tunnel";
@@ -28,6 +29,7 @@ const HONOURS = [
 export default function Home() {
   return (
     <>
+      <IntroCurtain />
       <Hero />
       <MarqueeBand items={IDENTITY} baseVelocity={1.5} />
       <BuildTunnel />
