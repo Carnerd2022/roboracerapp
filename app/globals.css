@@ -317,3 +317,54 @@ html[data-intro-seen="1"] .intro-curtain {
 .intro-curtain.is-leaving .intro-curtain__inner {
   animation: intro-lift 700ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
+
+/* The opener is a full composition — pit boards, stage, caption, wordmark —
+   and on a very short viewport (a landscape phone, mostly) there is not room
+   for all of it. Rather than squashing the stage down to a thumbnail, drop the
+   furniture and keep the picture and the wordmark, which are the point. */
+@media (max-height: 460px) {
+  .intro-curtain__board,
+  .intro-curtain__caption {
+    display: none;
+  }
+
+  /* With the furniture gone there is height going spare, and a landscape
+     phone has width to burn — the column is capped against the short side, so
+     without this the stage shrinks to a postage stamp for no reason. */
+  .intro-curtain__col {
+    width: min(100%, 80vh);
+  }
+
+  /* A landscape phone is short but WIDE, so the sm: breakpoint applies and the
+     roomier desktop gaps come with it — which is what pushed the composition
+     past the bottom of the screen. Set the rhythm from the height instead. */
+  .intro-curtain__lights,
+  .intro-curtain__stage,
+  .intro-curtain__wordmark,
+  .intro-curtain__rail {
+    margin-top: 1rem;
+  }
+}
+
+/* The opener's timing rail. A keyframe animation rather than a transition on
+   width or transform: both of those are driven from the main thread and were
+   measured stranding part-way through the roll call, leaving the rail showing
+   one season while the lights showed six. This runs on the compositor and
+   arrives on time. Its duration comes from the component, off the same
+   constants that drive the roll call. */
+@keyframes intro-rail {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.intro-curtain__rail-fill {
+  transform-origin: left center;
+  animation-name: intro-rail;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+

@@ -4,37 +4,79 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 /**
- * The opener. The wordmark sits on black with a window punched through the
- * middle of it, and the window flips through the robots before the curtain
- * lifts off the page.
+ * The opener: a race start.
  *
- * Every frame is held long enough to actually look at, and drawn with
- * object-contain, so nothing gets cropped out of shot — these are the renders
- * and they are the point of the thing.
+ * Start-gantry lights fill one per season while the stage runs the roll call
+ * of every robot we've built, oldest first, so the last thing you see before
+ * the curtain lifts is this season's machine. Then the lights go out — which
+ * on a grid means go — and the page is underneath.
+ *
+ * Deliberately built from this site's own vocabulary rather than anyone
+ * else's: the bordered frame and the `01 / title / meta` caption are the depth
+ * tunnel's, the accent rail is its progress rail, and the pit board at the
+ * bottom carries the team number. The photo is a full-width stage, not a slot
+ * punched through a wordmark.
+ *
+ * The season names and meta lines are kept in step with components/robot-years.tsx.
  */
 
 const FRAMES = [
-  { src: "/years/lunala.webp", alt: "Lunala, our BIOBUZZ 2026-27 robot" },
-  { src: "/tunnel/02.webp", alt: "Lunala's turret and shooter on the bench" },
-  { src: "/years/decode.webp", alt: "Our DECODE 2025-26 robot" },
-  { src: "/years/into-the-deep.webp", alt: "Our Into the Deep 2024-25 robot" },
-  { src: "/years/centerstage.webp", alt: "Our Centerstage 2023-24 robot" },
-  { src: "/years/power-play.webp", alt: "Our Power Play 2022-23 robot" },
+  {
+    src: "/years/power-play.webp",
+    title: "Power Play",
+    meta: "Season 2022–23",
+    alt: "Our Power Play robot, 2022–23",
+  },
+  {
+    src: "/years/centerstage.webp",
+    title: "Centerstage",
+    meta: "Season 2023–24",
+    alt: "Our Centerstage robot, 2023–24",
+  },
+  {
+    src: "/years/into-the-deep.webp",
+    title: "Into the Deep",
+    meta: "Season 2024–25",
+    alt: "Our Into the Deep robot, 2024–25",
+  },
+  {
+    src: "/years/decode.webp",
+    title: "DECODE",
+    meta: "Season 2025–26",
+    alt: "Our DECODE robot, 2025–26",
+  },
+  {
+    src: "/tunnel/02.webp",
+    title: "On the bench",
+    meta: "Lunala · Turret + shooter",
+    alt: "Lunala's turret and shooter assembly on the bench",
+  },
+  {
+    src: "/years/lunala.webp",
+    title: "Lunala",
+    meta: "Season 2026–27 · BIOBUZZ",
+    alt: "Lunala, our BIOBUZZ 2026–27 robot",
+  },
 ];
 
 /** Long enough to read the picture, short enough to still feel like a flip. */
-const HOLD_MS = 470;
-/** Beat before the first frame lands, so the wordmark arrives first. */
-const LEAD_IN_MS = 340;
-/** Extra time on the last frame before the curtain starts to go. */
+const HOLD_MS = 430;
+/** Beat before the roll call starts, so the composition arrives first. */
+const LEAD_IN_MS = 300;
+/** Extra time on Lunala before the lights go out. */
 const LINGER_MS = 420;
+/** Lights out, then go. */
+const GO_MS = 260;
 const EXIT_MS = 700;
+/** The rail sweeps for exactly as long as the roll call runs. */
+const RAIL_MS = LEAD_IN_MS + FRAMES.length * HOLD_MS + LINGER_MS;
 
 /** Matches the pre-paint check in app/layout.tsx. */
 const SESSION_KEY = "rr-intro-seen";
 
 export function IntroCurtain() {
   const [index, setIndex] = useState(0);
+  const [lightsOut, setLightsOut] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [done, setDone] = useState(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -64,6 +106,7 @@ export function IntroCurtain() {
   const finish = useCallback(() => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
+    setLightsOut(true);
     setLeaving(true);
     // Hand scrolling back here rather than in the effect cleanup. When the
     // curtain is done this component returns null, which removes its DOM but
@@ -100,9 +143,9 @@ export function IntroCurtain() {
         setTimeout(() => setIndex(i), LEAD_IN_MS + i * HOLD_MS)
       );
     }
-    timers.current.push(
-      setTimeout(finish, LEAD_IN_MS + FRAMES.length * HOLD_MS + LINGER_MS)
-    );
+    const lightsOutAt = RAIL_MS;
+    timers.current.push(setTimeout(() => setLightsOut(true), lightsOutAt));
+    timers.current.push(setTimeout(finish, lightsOutAt + GO_MS));
 
     const local = timers.current;
     return () => {
@@ -130,21 +173,53 @@ export function IntroCurtain() {
 
   if (done) return null;
 
+  const shot = FRAMES[index];
+
   return (
     <div
-      className={`intro-curtain fixed inset-0 z-[200] bg-ink grid place-items-center overflow-hidden cursor-pointer ${
+      className={`intro-curtain asphalt fixed inset-0 z-[200] grid place-items-center overflow-hidden cursor-pointer ${
         leaving ? "is-leaving" : ""
       }`}
       aria-label="Intro"
     >
-      <div className="intro-curtain__inner px-5 w-full">
-        <div className="flex items-center justify-center gap-[0.1em] font-display font-bold tracking-[-0.035em] leading-none text-[clamp(2.1rem,8.6vw,8.5rem)] text-on-ink">
-          <span>Robo</span>
+      <div className="intro-curtain__inner w-full px-5 sm:px-8">
+        {/*
+          One aligned column, and a container query rather than viewport units,
+          so the wordmark is sized against the column it sits in. Sizing it in
+          vw while the column was sized in vh made it overflow its own column
+          on a landscape phone, where the two diverge.
+        */}
+        <div className="intro-curtain__col @container mx-auto w-[min(100%,56vh)] lg:w-[min(100%,71vh)] max-w-[720px]">
+          {/* Pit board, top */}
+          <div className="intro-curtain__board flex items-baseline justify-between gap-3">
+            <span className="eyebrow text-on-ink-dim/70">FIRST Tech Challenge</span>
+            <span className="eyebrow text-on-ink-dim/70">Dublin, CA</span>
+          </div>
+          <div className="intro-curtain__board mt-2.5 h-px bg-white/12" />
 
-          <span // Taller than the cap height on purpose, so the renders are big
-          // enough to actually read. 4:3, matching every source image, so
-          // object-contain fills it edge to edge with nothing cropped.
-          className="relative block h-[1.5em] w-[2em] shrink-0 overflow-hidden rounded-[0.09em] bg-white/[0.05] ring-1 ring-white/10">
+          {/* Start gantry: one light per robot, lit as it comes up, then all
+              out together on the last beat. */}
+          <div className="intro-curtain__lights mt-5 sm:mt-7 flex items-center justify-center gap-2.5 sm:gap-3">
+            {FRAMES.map((frame, i) => (
+              <span
+                key={frame.src}
+                // No transition: background-color and box-shadow animate on
+                // the main thread, and a throttled rAF strands them part-way
+                // — measured, the lights simply never filled in. A real start
+                // light snaps on anyway, so this is both safer and truer.
+                className={`block h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full ${
+                  !lightsOut && i <= index
+                    ? "bg-accent-bright shadow-[0_0_14px_2px_rgba(168,85,247,0.5)]"
+                    : "bg-white/12"
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* The stage. 4:3, which is the native ratio of every one of these
+              photos, so object-contain fills it edge to edge with nothing
+              cropped and nothing letterboxed. */}
+          <div className="intro-curtain__stage relative mt-5 sm:mt-7 aspect-[4/3] w-full overflow-hidden border border-white/15 bg-white/[0.03]">
             {FRAMES.map((frame, i) => (
               <Image
                 key={frame.src}
@@ -152,31 +227,51 @@ export function IntroCurtain() {
                 alt={frame.alt}
                 fill
                 priority={i === 0}
-                sizes="(max-width: 768px) 40vw, 25vw"
-                // A hard cut, not a crossfade: it reads as flipping through
-                // a stack of photos, and it cannot be smeared into mush by a
+                sizes="(max-width: 640px) 92vw, 720px"
+                // A hard cut, not a crossfade: it reads as flipping through a
+                // stack of photos, and it cannot be smeared into mush by a
                 // throttled compositor the way a transition can.
                 className="object-contain"
                 style={{ opacity: i === index ? 1 : 0 }}
               />
             ))}
-          </span>
+          </div>
 
-          <span>
-            Racers<span className="text-accent-bright">.</span>
-          </span>
-        </div>
+          {/* Caption, in the depth tunnel's grammar. */}
+          <div className="intro-curtain__caption mt-4 flex items-start gap-3.5">
+            <span className="font-display font-bold text-2xl leading-none text-on-ink/25 tabular-nums pt-px">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div className="min-w-0">
+              <p className="font-display font-bold tracking-[-0.02em] text-xl sm:text-2xl leading-none text-on-ink truncate">
+                {shot.title}
+              </p>
+              <p className="eyebrow text-on-ink-dim mt-1.5 truncate">{shot.meta}</p>
+            </div>
+          </div>
 
-        {/* One tick per picture, so it reads as a set rather than a flicker. */}
-        <div className="mt-7 flex items-center justify-center gap-1.5">
-          {FRAMES.map((frame, i) => (
-            <span
-              key={frame.src}
-              className={`block h-px transition-all duration-300 ${
-                i === index ? "w-7 bg-accent-bright" : "w-3 bg-white/20"
-              }`}
+          {/* The wordmark, filling the column. */}
+          <p className="intro-curtain__wordmark mt-6 sm:mt-8 font-display font-bold tracking-[-0.045em] leading-[0.82] text-[17.8cqw] text-on-ink">
+            RoboRacers
+          </p>
+
+          {/* Progress rail + pit board, bottom */}
+          <div className="intro-curtain__rail relative mt-4 h-px overflow-hidden bg-white/12">
+            {/* A keyframe animation, not a transition. Measured, BOTH a width
+                transition and a transform transition got stranded part-way by
+                a throttled rAF and never caught up with the roll call — but a
+                compositor keyframe animation runs regardless, which is the
+                same reason the curtain's own fades are keyframes. It sweeps
+                continuously over exactly the length of the roll call. */}
+            <div
+              className="intro-curtain__rail-fill absolute inset-0 bg-accent-bright"
+              style={{ animationDuration: `${RAIL_MS}ms` }}
             />
-          ))}
+          </div>
+          <div className="intro-curtain__board mt-2.5 flex items-baseline justify-between gap-3">
+            <span className="eyebrow text-on-ink-dim/70">Team 16481</span>
+            <span className="eyebrow text-on-ink-dim/40">Tap to skip</span>
+          </div>
         </div>
       </div>
     </div>
