@@ -123,6 +123,44 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Break out of someone else's frame, before anything is drawn.
+
+            roboracers.org is currently GoDaddy "forwarding with masking",
+            which serves a <frameset> wrapping this site. That document has no
+            viewport meta, and a framed page cannot set one for the top-level
+            document — so a phone falls back to the 980px desktop viewport,
+            lays the whole site out at 980px inside a 375px screen, and clips
+            it. Measured on a 375px viewport: top.innerWidth 980, frame height
+            2122, the nav off-screen past x=940. Every page is affected, not
+            just the opener.
+
+            TEMPORARY. The real fix is to drop the forwarding record and point
+            roboracers.org at Vercel with an A record, at which point the site
+            is no longer framed and this is a no-op that costs one comparison.
+            It removes itself from the problem rather than needing cleanup.
+
+            Same-origin frames are left alone, so previews and local test
+            harnesses that embed the site still work. Cross-origin reads of
+            top.location throw, which is itself the signal to break out.
+            replace() rather than assignment, so Back doesn't land them in the
+            frameset again.
+
+            The listeners are not belt-and-braces, they are the part that
+            works. Measured against a real cross-origin frame: the attempt on
+            load is REFUSED, because a cross-origin frame may only navigate
+            the top window once it has user activation. The first tap, touch
+            or keypress supplies that, and the escape happens then — capture
+            phase, so it beats a tap that was meant for a link. So the first
+            thing a visitor does gets them to the working site, but the very
+            first paint is still the broken one. That is the ceiling on this
+            workaround, and the reason it is not a substitute for the DNS
+            change. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(window.top!==window.self){var s=false;try{s=window.top.location.hostname===window.location.hostname}catch(e){s=false}if(!s){var go=function(){try{window.top.location.replace(window.location.href)}catch(e){}};go();['pointerdown','touchstart','keydown'].forEach(function(t){window.addEventListener(t,go,{once:true,capture:true})})}}}catch(e){}",
+          }}
+        />
         {/* Runs before first paint. The intro curtain is server-rendered so
             there is no flash of the page behind it on a first visit; on every
             visit after that this flag hides it via CSS before anything is
