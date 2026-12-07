@@ -1,28 +1,14 @@
-/**
- * Pricing and estimate math for the fabrication (cut request) service.
- *
- * Imported by BOTH the request form (for the live estimate) and the API route
- * (for the figure that actually gets posted to Discord), so the number a team
- * sees on the site and the number we see in Discord can never drift apart.
- * Never trust the price the browser sends — the route recomputes it from here.
- */
-
-// ─────────────────────────────────────────────────────────────────────────
-//  PRICING CONFIG — this is the block to edit. Everything below it is math.
-// ─────────────────────────────────────────────────────────────────────────
-
 export type MaterialId = "aluminum" | "plywood";
 
 export type ThicknessOption = {
   label: string;
-  /** In inches — used to work out weight for metal. */
+  /** In inches, used to work out weight for metal. */
   inches: number;
 };
 
 /** How the stock is charged for when we supply it. */
 export type MaterialPricing =
-  | { kind: "weight"; usdPerLb: number; densityLbPerIn3: number }
-  | { kind: "area"; usdPerSqIn: number };
+  { kind: "weight"; usdPerLb: number; densityLbPerIn3: number } | { kind: "area"; usdPerSqIn: number };
 
 export type Material = {
   id: MaterialId;
@@ -37,7 +23,7 @@ export type Material = {
 export const MATERIALS: Material[] = [
   {
     id: "aluminum",
-    name: "Aluminium",
+    name: "Aluminum",
     blurb: "6061 sheet for structural plates, brackets and mounts.",
     laborUsd: 40,
     // 6061 runs ~0.0975 lb/in³, so weight comes straight off the part size.
@@ -49,7 +35,7 @@ export const MATERIALS: Material[] = [
     name: "Plywood / MDF",
     blurb: "Jigs, mockups, field elements and practice parts.",
     laborUsd: 20,
-    // PLACEHOLDER RATE — the team gave labour for wood but not a stock price.
+    // PLACEHOLDER RATE, the team gave labour for wood but not a stock price.
     // Confirm this before quoting anyone; everything else here is real.
     pricing: { kind: "area", usdPerSqIn: 0.02 },
     thicknesses: [
@@ -60,7 +46,7 @@ export const MATERIALS: Material[] = [
   },
 ];
 
-/** Longest part we can take, in inches — set by the machine bed. */
+/** Longest part we can take, in inches, set by the machine bed. */
 export const MAX_PART_IN = 48;
 
 /** Most parts we'll quote in a single request. */
@@ -86,10 +72,6 @@ export const ACCEPTED_FILE_EXTENSIONS = [
   ".zip",
 ];
 
-// ─────────────────────────────────────────────────────────────────────────
-//  Math
-// ─────────────────────────────────────────────────────────────────────────
-
 export type QuoteInput = {
   materialId: string;
   thicknessLabel: string;
@@ -113,10 +95,7 @@ export function findMaterial(id: string): Material | undefined {
   return MATERIALS.find((m) => m.id === id);
 }
 
-export function findThickness(
-  material: Material,
-  label: string
-): ThicknessOption | undefined {
+export function findThickness(material: Material, label: string): ThicknessOption | undefined {
   return material.thicknesses.find((t) => t.label === label);
 }
 
@@ -147,9 +126,7 @@ export function estimateQuote(input: QuoteInput): Quote | null {
   let materialUsd = 0;
 
   if (material.pricing.kind === "weight") {
-    weightLb = round2(
-      areaSqIn * thickness.inches * material.pricing.densityLbPerIn3
-    );
+    weightLb = round2(areaSqIn * thickness.inches * material.pricing.densityLbPerIn3);
     if (!input.requesterSuppliesMaterial) {
       materialUsd = round2(weightLb * material.pricing.usdPerLb);
     }

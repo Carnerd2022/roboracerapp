@@ -1,0 +1,134 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  width: min(88%, 1380px);
+  margin: auto;
+  min-height: min(820px, calc(100svh - var(--header)));
+  padding-block: clamp(42px, 5vw, 88px);
+  align-items: center;
+  gap: clamp(30px, 5vw, 86px);
+}
+.kicker {
+  font:
+    600 13px/1.5 var(--display),
+    sans-serif;
+  color: #cec7dc;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.content h1 {
+  margin: 18px 0 22px -0.05em;
+  font-size: clamp(64px, 7.5vw, 116px);
+  letter-spacing: -0.075em;
+  line-height: 0.9;
+}
+.content h1 span {
+  display: block;
+  color: #c4a7ff;
+}
+.motto {
+  font:
+    600 clamp(19px, 1.6vw, 26px)/1.35 var(--display),
+    sans-serif;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.intro {
+  font-size: clamp(16px, 1.14vw, 18px);
+  margin-top: 16px;
+  max-width: 51ch;
+  line-height: 1.65;
+}
+.links {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.slideshow {
+  min-width: 0;
+  position: relative;
+}
+.photos {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.photo {
+  object-fit: contain;
+  opacity: 0;
+}
+.photo[data-layer="previous"] {
+  opacity: 1;
+}
+.photo[data-layer="active"] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.7s ease-in-out;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  gap: 2px;
+}
+.pager button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 40px;
+  color: #dcd5e8;
+}
+.pager button:hover {
+  color: var(--purple);
+}
+.indicator::before {
+  content: "";
+  width: 20px;
+  height: 3px;
+  background: #ffffff40;
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+.indicator[aria-pressed="true"]::before,
+.indicator:hover::before {
+  background: #c4a7ff;
+}
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+    min-height: 0;
+    gap: 28px;
+    padding-block: 36px 20px;
+  }
+  .content h1 {
+    font-size: clamp(42px, 14vw, 96px);
+    margin: 14px 0 18px -0.04em;
+  }
+  .content h1 span {
+    display: inline;
+  }
+  .intro {
+    max-width: none;
+    margin-top: 12px;
+  }
+  .links a {
+    margin-top: 17px;
+  }
+  .kicker {
+    font-size: 12px;
+  }
+  .pager button {
+    width: 40px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo[data-layer="active"],
+  .indicator::before {
+    transition: none;
+  }
+}

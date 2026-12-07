@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RoboRacers · FTC 16481
 
-## Getting Started
+Run `npm ci` and `npm run dev`, then open [localhost:3000](http://localhost:3000).
 
-First, run the development server:
+## Updating the site
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Edit navigation in `lib/navigation.ts`, and contact details and season information in `lib/site-config.ts`.
+- The roster, awards, outreach programs, FAQs and resource links live beside their pages in `app/`.
+- Sponsor names, logos and contribution levels live in `lib/sponsors.ts`.
+- Robot descriptions, pictures and individual page slugs are in `lib/robots.ts`. The site uses static images; the Lunala image is a color render from the supplied STEP assembly.
+- The fabrication form and API share prices and limits from `lib/cut-pricing.ts`. Configure at least one delivery destination using `.env.example` as a guide. Keep credentials in `.env.local` or the hosting environment.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run `npm run lint` and `npm run build` before publishing.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local preview
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This source folder includes the original Git history and all website assets. It does not include `node_modules` or `.next`; install the locked dependencies with `npm ci`, then run `npm run dev`.
 
-## Learn More
+### Robot pages
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`/robot` lists all five robots. Each robot has its own `/robot/[slug]` page generated from `lib/robots.ts`. The homepage slideshow crossfades automatically and provides a pause/play button, with no previous or next arrows. Photos retain their full aspect ratio.

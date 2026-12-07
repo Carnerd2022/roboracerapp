@@ -1,0 +1,252 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #0c0b11;
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+.brand,
+.bar nav,
+.tools,
+.top {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  width: min(94%, 1560px);
+  margin: auto;
+  justify-content: space-between;
+  height: var(--header);
+  gap: 16px;
+}
+.brand {
+  gap: 10px;
+  flex-shrink: 0;
+}
+.logo {
+  width: 46px;
+  height: auto;
+}
+.wordmark {
+  font:
+    700 16px/1.15 var(--display),
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.wordmark small {
+  display: block;
+  color: var(--muted);
+  font:
+    500 10px/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+}
+.bar nav {
+  gap: clamp(18px, 2vw, 32px);
+}
+.item {
+  position: relative;
+}
+.top {
+  height: var(--header);
+  position: relative;
+  font:
+    600 clamp(14px, 1vw, 16px)/1.2 var(--display),
+    sans-serif;
+}
+.top:hover,
+.top[data-active="true"],
+.top[aria-expanded="true"] {
+  color: #c4a7ff;
+}
+.top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+}
+.top[data-active="true"]::after,
+.top[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+.panel {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  min-width: 212px;
+  padding: 8px;
+  background: #14121b;
+  border: 1px solid var(--line);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 12px 32px #0003;
+  max-height: calc(100dvh - var(--header));
+  overflow: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+}
+.panel[aria-hidden="false"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.panel a {
+  display: block;
+  padding: 10px 12px;
+  white-space: nowrap;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.panel a:hover,
+.panel a:focus-visible {
+  background: #ffffff0c;
+}
+.panel a[aria-current] {
+  color: #c4a7ff;
+}
+.tools {
+  gap: 16px;
+}
+.support {
+  border: 1px solid #a47afe;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 9px 16px;
+  white-space: nowrap;
+}
+.support:hover {
+  background: var(--purple);
+  color: #0b0811;
+}
+.toggle,
+.mobileSocial {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    transition:
+      opacity 0.16s ease,
+      transform 0.16s ease,
+      visibility 0.16s;
+  }
+  .top::after {
+    transition: transform 0.18s ease;
+  }
+}
+@media (max-width: 1120px) {
+  .bar {
+    gap: 8px;
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    order: 1;
+  }
+  .tools {
+    margin-left: auto;
+    gap: 10px;
+  }
+  .bar nav {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #0c0b11;
+    padding: 8px 6vw 24px;
+    max-height: calc(100dvh - var(--header));
+    overflow: auto;
+    border-bottom: 1px solid var(--line);
+    overscroll-behavior: contain;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  .bar nav.open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .top {
+    width: 100%;
+    height: 50px;
+    border-top: 1px solid var(--line);
+    justify-content: space-between;
+    font-size: 16px;
+  }
+  .top::after {
+    display: none;
+  }
+  button.top::before {
+    content: "+";
+    order: 1;
+    font-size: 20px;
+    font-weight: 400;
+  }
+  button.top[aria-expanded="true"]::before {
+    content: "−";
+  }
+  .panel {
+    display: none;
+    position: static;
+    min-width: 0;
+    padding: 0 0 10px;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    max-height: none;
+  }
+  .panel[aria-hidden="false"] {
+    display: block;
+  }
+  .panel a {
+    white-space: normal;
+    min-height: 44px;
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar nav {
+      transition:
+        opacity 0.17s ease,
+        transform 0.17s ease,
+        visibility 0.17s;
+    }
+  }
+}
+@media (max-width: 600px) {
+  .bar {
+    width: 88%;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .logo {
+    width: 40px;
+  }
+  .wordmark {
+    font-size: 15px;
+  }
+  .tools {
+    display: none;
+  }
+  .mobileSocial {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .mobileSocial a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+}

@@ -1,331 +1,42 @@
-"use client";
+import { PageHeading } from "@/components/page-heading";
+import { resourceCategories } from "./links";
 
-import {
-  BookOpen,
-  Trophy,
-  Code2,
-  Wrench,
-  Users,
-  Lightbulb,
-  ExternalLink,
-  GraduationCap,
-  FileText,
-  Boxes,
-  Cpu,
-} from "lucide-react";
-
-const resourceCategories = [
-  {
-    label: "OFFICIAL FTC",
-    icon: Trophy,
-    description: "The essentials from FIRST and FTC themselves.",
-    links: [
-      {
-        name: "FIRST Tech Challenge Home",
-        description: "Official program homepage with announcements, registration, and program info.",
-        url: "https://www.firstinspires.org/robotics/ftc",
-      },
-      {
-        name: "Current Season Game Manual",
-        description: "The official rule book for this season's challenge — every team needs this.",
-        url: "https://www.firstinspires.org/resource-library/ftc/game-and-season-info",
-      },
-      {
-        name: "FTC Awards & Scoring",
-        description: "How scoring works, award criteria, and what judges look for.",
-        url: "https://www.firstinspires.org/resource-library/ftc/scoring-and-awards",
-      },
-      {
-        name: "FTC Forum",
-        description: "Where teams ask Q-and-As, get rule clarifications, and discuss strategy.",
-        url: "https://ftc-community.firstinspires.org/",
-      },
-    ],
-  },
-  {
-    label: "PROGRAMMING",
-    icon: Code2,
-    description: "Tools and libraries for writing FTC robot code.",
-    links: [
-      {
-        name: "FTC SDK on GitHub",
-        description: "The official FTC robot controller code — the starting point for every team's repo.",
-        url: "https://github.com/FIRST-Tech-Challenge/FtcRobotController",
-      },
-      {
-        name: "FTC SDK Wiki",
-        description: "Official documentation for the FTC SDK — how to use the API and write OpModes.",
-        url: "https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki",
-      },
-      {
-        name: "OnBot Java IDE",
-        description: "Browser-based Java IDE for writing FTC code without Android Studio.",
-        url: "https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/OnBot-Java-Tutorial",
-      },
-      {
-        name: "Pedro Pathing",
-        description: "Modern path-following library for FTC autonomous routines.",
-        url: "https://pedropathing.com/",
-      },
-      {
-        name: "Road Runner",
-        description: "Motion planning library for FTC — the classic for smooth autonomous trajectories.",
-        url: "https://learnroadrunner.com/",
-      },
-      {
-        name: "Pinpoint Computer",
-        description: "GoBilda's localization computer — what we use for our SLAM module.",
-        url: "https://www.gobilda.com/odometry-computer-imu-sensor-fusion-for-2-wheel-odometry/",
-      },
-    ],
-  },
-  {
-    label: "DESIGN & CAD",
-    icon: Wrench,
-    description: "CAD tools and design references.",
-    links: [
-      {
-        name: "Onshape",
-        description: "Free browser-based CAD that we use for all our robot design. Has a free FTC plan.",
-        url: "https://www.onshape.com/en/education/",
-      },
-      {
-        name: "GoBilda Builder",
-        description: "Find compatible parts, motors, and structural pieces for your build.",
-        url: "https://www.gobilda.com/",
-      },
-      {
-        name: "REV Robotics",
-        description: "Control system components, motors, and structural elements.",
-        url: "https://www.revrobotics.com/competition/first-tech-challenge/",
-      },
-      {
-        name: "AndyMark",
-        description: "Robot parts, kits, and competition supplies for FTC teams.",
-        url: "https://www.andymark.com/FTC",
-      },
-    ],
-  },
-  {
-    label: "LEARNING & TUTORIALS",
-    icon: GraduationCap,
-    description: "Where new students should start.",
-    links: [
-      {
-        name: "Game Manual 0",
-        description: "Community-maintained resource teaching FTC fundamentals — strategy, programming, mechanical design. Excellent for newcomers.",
-        url: "https://gm0.org/",
-      },
-      {
-        name: "CTRL ALT FTC",
-        description: "Deep-dive technical articles on FTC programming concepts written by top teams.",
-        url: "https://www.ctrlaltftc.com/",
-      },
-      {
-        name: "FTC YouTube Channel",
-        description: "Official FTC livestreams, recaps, and tutorial content.",
-        url: "https://www.youtube.com/@FIRSTRoboticsCompetitionVideos",
-      },
-      {
-        name: "Onshape FTC Course",
-        description: "Free CAD course tailored for FIRST students — start here if you've never CAD'd before.",
-        url: "https://learn.onshape.com/learn/learning-path/first-students",
-      },
-    ],
-  },
-  {
-    label: "NOTEBOOK & STRATEGY",
-    icon: BookOpen,
-    description: "Resources for your engineering notebook and award submissions.",
-    links: [
-      {
-        name: "Engineering Notebook Guide",
-        description: "Official FTC guidance on what makes a great Engineering Portfolio.",
-        url: "https://www.firstinspires.org/resource-library/ftc/team-management-resources",
-      },
-      {
-        name: "Inspire Award Criteria",
-        description: "What judges look for in the top award of FTC — well worth studying.",
-        url: "https://www.firstinspires.org/resource-library/ftc/scoring-and-awards",
-      },
-      {
-        name: "FTC Team Resources",
-        description: "Team management, fundraising, and outreach planning materials from FIRST.",
-        url: "https://www.firstinspires.org/resource-library/ftc/team-management-resources",
-      },
-    ],
-  },
-  {
-    label: "COMMUNITY",
-    icon: Users,
-    description: "Where to connect with other FTC teams and mentors.",
-    links: [
-      {
-        name: "Unofficial FTC Discord",
-        description: "Massive community of teams sharing code, design tips, and strategy.",
-        url: "https://discord.com/invite/first-tech-challenge",
-      },
-      {
-        name: "Reddit r/FTC",
-        description: "Active subreddit for FTC discussions, build showcases, and Q&A.",
-        url: "https://www.reddit.com/r/FTC/",
-      },
-      {
-        name: "FTC Statistics",
-        description: "Match data, team OPRs, world rankings — see how teams stack up.",
-        url: "https://ftcstats.org/",
-      },
-      {
-        name: "The Orange Alliance",
-        description: "Event results, team match histories, and award lookups for FTC.",
-        url: "https://theorangealliance.org/",
-      },
-    ],
-  },
-];
-
-const quickStart = [
-  {
-    icon: Lightbulb,
-    title: "New to FTC?",
-    description: "Start with Game Manual 0. It's the single best free resource for learning everything from controls to strategy.",
-    url: "https://gm0.org/",
-  },
-  {
-    icon: Cpu,
-    title: "Starting to code?",
-    description: "Fork the FTC SDK from GitHub, install Android Studio, and follow the OnBot Java tutorial.",
-    url: "https://github.com/FIRST-Tech-Challenge/FtcRobotController",
-  },
-  {
-    icon: Boxes,
-    title: "Designing your first robot?",
-    description: "Set up an Onshape account (free for students), start with the GoBilda parts library, and sketch before you build.",
-    url: "https://www.onshape.com/en/education/",
-  },
-];
+export const metadata = { title: "Resources" };
 
 export default function ResourcesPage() {
   return (
-    <div className="relative min-h-screen pt-32 pb-24">
-
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="mb-8">
-          <span className="eyebrow text-accent-bright">
-            Resources // Toolkit
-          </span>
-        </div>
-
-        <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
-          The garage,
-          <span className="block text-accent-bright">open to everyone.</span>
-        </h1>
-
-        <p className="text-lg lg:text-xl text-on-ink-dim max-w-3xl leading-relaxed mb-16">
-          Whether you&apos;re a new FTC team, a current student, a coach, or just curious about robotics, here&apos;s our curated list of the most useful FTC resources on the web. Everything we wish we had on day one.
-        </p>
-
-        {/* Quick start */}
-        <div className="mb-32">
-          <div className="mb-8">
-            <Lightbulb size={16} className="text-accent-bright" />
-            <span className="eyebrow text-accent-bright">
-              Quick Start
-            </span>
-          </div>
-          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-12">
-            Start your engines.
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {quickStart.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <a
-                  key={item.title}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative p-7 rounded-lg bg-purple-600/90 border border-purple-400 hover:border-purple-200 transition-all overflow-hidden"
-                >
-                  <div className="w-12 h-12 rounded-md bg-white/15 flex items-center justify-center mb-4">
-                    <Icon size={22} className="text-white" />
-                  </div>
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <h3 className="font-display text-xl text-white">{item.title}</h3>
-                    <ExternalLink size={16} className="text-purple-200 mt-1 flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                  <p className="text-on-ink text-sm leading-relaxed">{item.description}</p>
-                  <div className="absolute top-3 right-3 font-mono text-[9px] tracking-[0.2em] text-on-ink-dim">
-                    0{index + 1}
+    <div className="wrap page">
+      <PageHeading title="FTC resources">
+        New to FTC? Start with{" "}
+        <a className="underline" href="https://gm0.org/">
+          Game Manual 0
+        </a>{" "}
+        for a walkthrough of your first build, then check the official game manual for this season’s
+        rules.
+      </PageHeading>
+      {resourceCategories.map((group) => (
+        <section
+          id={group.id}
+          key={group.label}
+          className="grid items-start gap-6 lg:grid-cols-[1fr_2fr]"
+        >
+          <h2 className="text-3xl">{group.label}</h2>
+          <ul className="divide-y divide-white/15">
+            {group.links.map((link) => (
+              <li key={link.url}>
+                <a className="block py-5 hover:text-[#c4a7ff]" href={link.url}>
+                  <div>
+                    <h3 className="text-xl underline decoration-white/25 underline-offset-4">
+                      {link.name}
+                    </h3>
+                    <p className="mt-2 text-sm">{link.description}</p>
                   </div>
                 </a>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Categories */}
-        <div className="space-y-20">
-          {resourceCategories.map((category) => {
-            const Icon = category.icon;
-            return (
-              <div key={category.label}>
-                <div className="flex items-center gap-3 mb-3">
-                  <Icon size={18} className="text-accent-bright" />
-                  <span className="eyebrow text-accent-bright">
-                    {category.label}
-                  </span>
-                </div>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-                  {category.label === "OFFICIAL FTC" ? "Straight from FIRST." :
-                   category.label === "PROGRAMMING" ? "Write the code." :
-                   category.label === "DESIGN & CAD" ? "Build the bot." :
-                   category.label === "LEARNING & TUTORIALS" ? "Level up." :
-                   category.label === "NOTEBOOK & STRATEGY" ? "Tell your story." :
-                   "Find your pit crew."}
-                </h3>
-                <p className="text-on-ink-dim mb-8">{category.description}</p>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {category.links.map((link) => (
-                    <a
-                      key={link.name}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group relative p-5 rounded-lg bg-ink-raised ring-1 ring-white/5 transition-all overflow-hidden"
-                    >
-                      <div className="flex items-start justify-between gap-3 mb-2">
-                        <h4 className="font-display text-base text-white group-hover:text-purple-200 transition-colors">
-                          {link.name}
-                        </h4>
-                        <ExternalLink size={14} className="text-accent-bright mt-1 flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      </div>
-                      <p className="text-on-ink-dim text-sm leading-relaxed">{link.description}</p>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Footer note */}
-        <div className="mt-24 p-8 rounded-xl ring-1 ring-white/5 bg-ink-raised text-center">
-          <FileText size={24} className="text-accent-bright mx-auto mb-3" />
-          <p className="text-lg text-on-ink-dim max-w-2xl mx-auto">
-            See a great resource missing from this list?{" "}
-            <a
-              href="/contact"
-              className="text-accent-bright hover:text-white underline underline-offset-4 transition-colors"
-            >
-              Let us know
-            </a>{" "}
-            and we&apos;ll add it.
-          </p>
-        </div>
-      </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

@@ -1,0 +1,8 @@
+.wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.logo { min-width: 0; aspect-ratio: 3 / 2; background: #f7f5fa; }
+.logo a { position: relative; display: block; height: 100%; }
+.logo img { object-fit: contain; padding: 14%; filter: grayscale(1); opacity: .65; transition: opacity .2s, filter .2s; }
+.logo a:is(:hover, :focus-visible, :active) img { opacity: 1; filter: none; }
+@media (max-width: 800px) { .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .logo img { transition: none; } }
