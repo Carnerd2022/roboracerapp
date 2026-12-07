@@ -24,7 +24,6 @@ export const siteConfig = {
     nav: [
       { name: "About", href: "/about" },
       { name: "Robot", href: "/robot" },
-      { name: "Programming", href: "/programming" },
       { name: "Outreach", href: "/outreach" },
       { name: "Awards", href: "/awards" },
       { name: "Sponsors", href: "/sponsors" },

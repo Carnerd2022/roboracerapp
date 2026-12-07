@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 import {
   Cpu,
   Ruler,
@@ -13,7 +12,6 @@ import {
   Layers,
   Boxes,
   Wind,
-  ArrowRight,
   ChevronDown,
   Archive,
 } from "lucide-react";
@@ -553,36 +551,6 @@ export default function RobotPage() {
           </div>
         </div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="relative p-8 lg:p-12 rounded-xl ring-1 ring-white/5 bg-ink-raised overflow-hidden"
-        >
-          <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div>
-              <p className="eyebrow text-accent-bright mb-3">
-                NEXT // CODE
-              </p>
-              <h3 className="font-display text-2xl sm:text-3xl text-white mb-2">
-                See how we made it move.
-              </h3>
-              <p className="text-on-ink-dim">
-                Autonomous paths, sensor fusion, computer vision &mdash; the
-                full software story.
-              </p>
-            </div>
-            <Link
-              href="/programming"
-              className="group inline-flex items-center gap-2 px-7 py-3.5 bg-accent hover:bg-accent-bright text-white font-medium rounded-full transition-all whitespace-nowrap"
-            >
-              Programming page
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </motion.div>
       </div>
     </div>
   );

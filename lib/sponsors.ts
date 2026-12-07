@@ -1,6 +1,5 @@
 // Single source of truth for sponsors and sponsorship tiers — used by the
-// home-page carousel, the sponsors-page grid and the tier picker so they can
-// never drift apart.
+// home-page carousel, sponsors-page grid, and contact form so they stay aligned.
 
 export type TierId = "pole" | "front-row" | "grid" | "pit-crew";
 
@@ -15,8 +14,6 @@ export type Tier = {
    * actually be delivered before this page goes to a company.
    */
   perks: string[];
-  /** "This could be you" slots drawn after the real logos. */
-  openSlots?: number;
 };
 
 /** Highest first. */
@@ -44,7 +41,6 @@ export const tiers: Tier[] = [
       "Featured on this page",
       "Season wrap-up report",
     ],
-    openSlots: 3,
   },
   {
     id: "grid",
@@ -56,7 +52,6 @@ export const tiers: Tier[] = [
       "Listed on this page",
       "Season wrap-up report",
     ],
-    openSlots: 2,
   },
   {
     id: "pit-crew",
